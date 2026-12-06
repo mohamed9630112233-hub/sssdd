@@ -1,0 +1,2410 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الامتحان الشامل التفاعلي (100 سؤال) - تكنولوجيا المعلومات للصف الثاني الإعدادي</title>
+    <!-- استيراد خط Tajawal و Cairo من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- مكتبة أيقونات Lucide أو FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f0f7ff;
+            background-image: radial-gradient(#bfdbfe 0.75px, transparent 0.75px), radial-gradient(#bfdbfe 0.75px, #f0f7ff 0.75px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+        }
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e0f2fe;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1d4ed8;
+        }
+        .option-card {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-card:hover:not(.disabled-option) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
+        }
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #certificate-section, #certificate-section * {
+                visibility: visible;
+            }
+            #certificate-section {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                margin: 0;
+                padding: 20px;
+                box-shadow: none !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- الشريط العلوي (Header) -->
+    <header class="bg-gradient-to-l from-brand-900 via-brand-800 to-sky-700 text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 py-3 sm:py-4">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-3">
+                <!-- عنوان المادة والمنهج -->
+                <div class="flex items-center gap-3 text-center md:text-right">
+                    <div class="bg-white/15 backdrop-blur-sm p-2.5 rounded-2xl border border-white/20 hidden sm:flex items-center justify-center">
+                        <i class="fa-solid fa-laptop-code text-2xl text-sky-300"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-xl md:text-2xl font-extrabold tracking-tight leading-snug">
+                            بنك الأسئلة الشامل (100 سؤال تفاعلي)
+                        </h1>
+                        <p class="text-xs sm:text-sm text-sky-200 font-medium">
+                            الكمبيوتر وتكنولوجيا المعلومات والاتصالات • الصف الثاني الإعدادي (الترم الأول 2026-2027)
+                        </p>
+                    </div>
+                </div>
+
+                <!-- بطاقة بيانات المعد -->
+                <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl px-4 py-2 flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm shadow-inner">
+                    <div class="flex items-center gap-1.5 font-bold text-amber-300">
+                        <i class="fa-solid fa-user-tie"></i>
+                        <span>إعداد: م/ محمد حمدي حسان</span>
+                    </div>
+                    <span class="text-white/40 hidden sm:inline">|</span>
+                    <a href="tel:01144800704" dir="ltr" class="flex items-center gap-1.5 bg-sky-500/30 hover:bg-sky-500/50 transition px-2.5 py-1 rounded-xl font-bold text-white">
+                        <i class="fa-solid fa-phone-volume text-sky-200"></i>
+                        <span>01144800704</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-6 py-6">
+
+        <!-- شاشة البداية والإعدادات -->
+        <section id="welcome-screen" class="max-w-4xl mx-auto bg-white rounded-3xl shadow-xl border border-sky-100 overflow-hidden transition-all">
+            <div class="bg-gradient-to-r from-brand-700 to-sky-600 p-6 sm:p-8 text-white text-center relative overflow-hidden">
+                <div class="absolute -top-10 -left-10 w-40 h-40 bg-white/10 rounded-full blur-2xl"></div>
+                <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-sky-300/20 rounded-full blur-2xl"></div>
+                <div class="inline-flex items-center gap-2 bg-white/20 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold mb-3">
+                    <i class="fa-solid fa-star text-amber-300"></i>
+                    <span>مراجعة ليلة الامتحان النهائية • 100 سؤال متدرج</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">أهلاً بك يا بطل في الاختبار التفاعلي الشامل!</h2>
+                <p class="text-sky-100 text-sm sm:text-base max-w-2xl mx-auto">
+                    اختبر معلوماتك في كافة دروس الوحدتين الأولى والثانية من المنهج الجديد، واحصل على تقييم فوري وشهادة تقدير معتمدة باسمك.
+                </p>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-6">
+                <!-- إدخال اسم الطالب -->
+                <div>
+                    <label for="student-name" class="block text-sm font-bold text-slate-700 mb-2">
+                        <i class="fa-solid fa-id-card text-brand-600 ml-1"></i>
+                        اكتب اسمك الثلاثي (ليظهر في شهادة التقدير النهائية):
+                    </label>
+                    <input type="text" id="student-name" placeholder="مثال: أحمد محمد محمود" 
+                           class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 outline-none transition text-base font-semibold bg-slate-50 focus:bg-white">
+                </div>
+
+                <!-- اختيار نطاق الاختبار -->
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">
+                        <i class="fa-solid fa-layer-group text-brand-600 ml-1"></i>
+                        اختر نطاق الأسئلة:
+                    </label>
+                    <select id="topic-filter" class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-brand-500 outline-none transition text-sm sm:text-base font-bold bg-slate-50 focus:bg-white cursor-pointer">
+                        <option value="all">🌟 الامتحان الشامل على المنهج بالكامل (100 سؤال)</option>
+                        <optgroup label="الوحدة الأولى: الذكاء الاصطناعي وحماية بياناتنا الرقمية (50 سؤالاً)">
+                            <option value="u1">📘 الوحدة الأولى كاملة (50 سؤالاً)</option>
+                            <option value="u1-l1">الدرس 1: الأنظمة الذكية وتأثيرها على التغيرات المناخية (13 سؤالاً)</option>
+                            <option value="u1-l2">الدرس 2: التهديدات السيبرانية المتقدمة (13 سؤالاً)</option>
+                            <option value="u1-l3">الدرس 3: البيانات الضخمة Big Data (12 سؤالاً)</option>
+                            <option value="u1-l4">الدرس 4: البيانات الضخمة وعلاقتها بالذكاء الاصطناعي (12 سؤالاً)</option>
+                        </optgroup>
+                        <optgroup label="الوحدة الثانية: تصميم وإنشاء مواقع الويب (50 سؤالاً)">
+                            <option value="u2">📗 الوحدة الثانية كاملة (50 سؤالاً)</option>
+                            <option value="u2-l1">الدرس 1: مبادئ تصميم واجهات احترافية شيقة UX/UI (13 سؤالاً)</option>
+                            <option value="u2-l2">الدرس 2: تنسيق صفحات الويب CSS (13 سؤالاً)</option>
+                            <option value="u2-l3">الدرس 3: مشروعي الرقمي لمدرستي HTML & CSS (12 سؤالاً)</option>
+                            <option value="u2-l4">الدرس 4: إنشاء موقعك الإلكتروني بالذكاء الاصطناعي (12 سؤالاً)</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <!-- اختيار نظام التصحيح -->
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">
+                        <i class="fa-solid fa-sliders text-brand-600 ml-1"></i>
+                        اختر وضع الاختبار:
+                    </label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <label class="cursor-pointer relative">
+                            <input type="radio" name="exam-mode" value="instant" checked class="peer sr-only">
+                            <div class="p-4 rounded-2xl border-2 border-slate-200 peer-checked:border-brand-600 peer-checked:bg-brand-50/70 transition h-full">
+                                <div class="flex items-center gap-2 font-extrabold text-brand-800 mb-1">
+                                    <i class="fa-solid fa-bolt text-amber-500"></i>
+                                    <span>وضع التدريب الفوري (موصى به)</span>
+                                </div>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    يُظهر لك صحة إجابتك فور اختيارها مع عرض الشرح والتغذية الراجعة لكل سؤال لتثبيت المعلومة.
+                                </p>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer relative">
+                            <input type="radio" name="exam-mode" value="final" class="peer sr-only">
+                            <div class="p-4 rounded-2xl border-2 border-slate-200 peer-checked:border-brand-600 peer-checked:bg-brand-50/70 transition h-full">
+                                <div class="flex items-center gap-2 font-extrabold text-brand-800 mb-1">
+                                    <i class="fa-solid fa-stopwatch text-rose-500"></i>
+                                    <span>وضع الامتحان النهائي</span>
+                                </div>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    يحاكي الامتحان الحقيقي؛ يمكنك تعديل إجاباتك بحرية وتظهر الدرجة والتصحيح بعد تسليم الاختبار.
+                                </p>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- إحصائيات سريعة -->
+                <div class="grid grid-cols-3 gap-3 bg-sky-50/80 p-4 rounded-2xl border border-sky-100 text-center">
+                    <div>
+                        <div class="text-xl sm:text-2xl font-extrabold text-brand-700">70</div>
+                        <div class="text-xs font-semibold text-slate-600">سؤال اختيار من متعدد</div>
+                    </div>
+                    <div class="border-x border-sky-200">
+                        <div class="text-xl sm:text-2xl font-extrabold text-sky-600">30</div>
+                        <div class="text-xs font-semibold text-slate-600">سؤال صواب أو خطأ</div>
+                    </div>
+                    <div>
+                        <div class="text-xl sm:text-2xl font-extrabold text-emerald-600">8</div>
+                        <div class="text-xs font-semibold text-slate-600">دروس مغطاة بالكامل</div>
+                    </div>
+                </div>
+
+                <!-- زر البدء -->
+                <button onclick="startExam()" class="w-full py-4 px-6 bg-gradient-to-l from-brand-700 to-sky-600 hover:from-brand-800 hover:to-sky-700 text-white font-extrabold text-lg rounded-2xl shadow-lg shadow-brand-500/30 transition transform active:scale-[0.99] flex items-center justify-center gap-3 cursor-pointer">
+                    <span>ابدأ الاختبار الآن</span>
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- شاشة الاختبار التفاعلي -->
+        <section id="exam-screen" class="hidden space-y-5">
+            <!-- شريط المعلومات العلوي للاختبار -->
+            <div class="bg-white rounded-2xl shadow-md border border-sky-100 p-4 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <span id="mode-badge" class="px-3 py-1 rounded-xl text-xs font-extrabold bg-brand-100 text-brand-800">
+                        وضع التدريب الفوري
+                    </span>
+                    <span class="text-sm font-bold text-slate-700">
+                        السؤال <span id="current-q-num" class="text-brand-600 font-extrabold text-base">1</span> من <span id="total-q-num" class="font-extrabold">100</span>
+                    </span>
+                </div>
+
+                <!-- المؤقت والنتيجة الحية -->
+                <div class="flex items-center gap-3 sm:gap-5">
+                    <div id="live-score-box" class="flex items-center gap-1.5 bg-emerald-50 text-emerald-700 px-3 py-1.5 rounded-xl border border-emerald-200 text-xs sm:text-sm font-extrabold">
+                        <i class="fa-solid fa-check-circle"></i>
+                        <span>الصحيحة: <span id="live-correct">0</span></span>
+                    </div>
+                    <div class="flex items-center gap-1.5 bg-slate-100 text-slate-700 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold">
+                        <i class="fa-regular fa-clock text-brand-600"></i>
+                        <span id="timer-display" dir="ltr">00:00</span>
+                    </div>
+                    <button onclick="toggleNavigatorModal()" class="lg:hidden bg-brand-600 text-white px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow">
+                        <i class="fa-solid fa-grip"></i>
+                        <span>الأسئلة</span>
+                    </button>
+                </div>
+
+                <!-- شريط التقدم -->
+                <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="bg-gradient-to-l from-brand-600 to-sky-400 h-full rounded-full transition-all duration-300" style="width: 1%"></div>
+                </div>
+            </div>
+
+            <!-- تخطيط عمودين: بطاقة السؤال + لوحة التنقل السريع -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                
+                <!-- عمود السؤال الرئيسي (8 أعمدة) -->
+                <div class="lg:col-span-8 space-y-4">
+                    <div class="bg-white rounded-3xl shadow-lg border border-sky-100 p-5 sm:p-8">
+                        <!-- تصنيف الدرس ونوع السؤال -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
+                            <span id="question-lesson-badge" class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-xl bg-sky-50 text-brand-700 border border-sky-200">
+                                <i class="fa-solid fa-book-open"></i>
+                                <span>الوحدة الأولى - الدرس الأول</span>
+                            </span>
+                            <span id="question-type-badge" class="text-xs font-bold px-3 py-1 rounded-xl bg-slate-100 text-slate-600">
+                                اختيار من متعدد
+                            </span>
+                        </div>
+
+                        <!-- نص السؤال -->
+                        <h3 id="question-text" class="text-lg sm:text-xl md:text-2xl font-extrabold text-slate-900 leading-relaxed mb-6">
+                            نص السؤال يظهر هنا...
+                        </h3>
+
+                        <!-- خيارات الإجابة -->
+                        <div id="options-container" class="space-y-3">
+                            <!-- يتم توليد الخيارات ديناميكياً -->
+                        </div>
+
+                        <!-- صندوق التغذية الراجعة والشرح -->
+                        <div id="feedback-box" class="hidden mt-6 p-4 sm:p-5 rounded-2xl border-2 transition-all">
+                            <div class="flex items-start gap-3">
+                                <div id="feedback-icon" class="text-2xl mt-0.5"></div>
+                                <div>
+                                    <h4 id="feedback-title" class="font-extrabold text-base mb-1"></h4>
+                                    <p id="feedback-explanation" class="text-sm leading-relaxed text-slate-700"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- أزرار التنقل بين الأسئلة -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl shadow-md border border-sky-100">
+                        <button id="prev-btn" onclick="prevQuestion()" class="px-5 py-3 rounded-xl font-bold text-sm bg-slate-100 hover:bg-slate-200 text-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-chevron-right"></i>
+                            <span>السابق</span>
+                        </button>
+
+                        <div class="flex items-center gap-2">
+                            <button onclick="confirmFinishExam()" class="px-5 py-3 rounded-xl font-extrabold text-sm bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-500/20 transition flex items-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-flag-checkered"></i>
+                                <span>إنهاء وعرض النتيجة</span>
+                            </button>
+                        </div>
+
+                        <button id="next-btn" onclick="nextQuestion()" class="px-6 py-3 rounded-xl font-bold text-sm bg-brand-600 hover:bg-brand-700 text-white shadow-md shadow-brand-500/20 transition flex items-center gap-2 cursor-pointer">
+                            <span>التالي</span>
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- عمود لوحة التنقل السريعة (4 أعمدة على الشاشات الكبيرة) -->
+                <aside id="navigator-panel" class="hidden lg:block lg:col-span-4 bg-white rounded-3xl shadow-lg border border-sky-100 p-5 sticky top-24">
+                    <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-100">
+                        <h4 class="font-extrabold text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-table-cells text-brand-600"></i>
+                            <span>خريطة الأسئلة</span>
+                        </h4>
+                        <span id="answered-counter" class="text-xs font-bold bg-brand-50 text-brand-700 px-2.5 py-1 rounded-lg">
+                            0 / 100 مجاب
+                        </span>
+                    </div>
+
+                    <!-- مفتاح الألوان -->
+                    <div class="flex flex-wrap gap-2 text-[11px] font-bold text-slate-600 mb-3 bg-slate-50 p-2.5 rounded-xl">
+                        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-brand-600 inline-block"></span> الحالي</span>
+                        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span> صحيح</span>
+                        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-rose-500 inline-block"></span> خطأ</span>
+                        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-sky-400 inline-block"></span> مجاب</span>
+                    </div>
+
+                    <!-- شبكة أرقام الأسئلة -->
+                    <div id="question-grid" class="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2 max-h-[380px] overflow-y-auto p-1">
+                        <!-- يتم توليد الأزرار هنا -->
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- نافذة خريطة الأسئلة للموبايل -->
+        <div id="mobile-nav-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 lg:hidden">
+            <div class="bg-white rounded-3xl w-full max-w-md p-5 shadow-2xl">
+                <div class="flex items-center justify-between mb-3 pb-2 border-b">
+                    <h4 class="font-extrabold text-slate-800">الانتقال السريع للأسئلة</h4>
+                    <button onclick="toggleNavigatorModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div id="mobile-question-grid" class="grid grid-cols-5 gap-2 max-h-[60vh] overflow-y-auto p-1"></div>
+            </div>
+        </div>
+
+        <!-- مربع حوار تأكيد إنهاء الاختبار (بديل confirm) -->
+        <div id="confirm-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+            <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl text-center space-y-4">
+                <div class="w-16 h-16 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-3xl mx-auto">
+                    <i class="fa-solid fa-circle-question"></i>
+                </div>
+                <h3 class="text-xl font-extrabold text-slate-900">هل أنت متأكد من إنهاء الاختبار؟</h3>
+                <p id="confirm-modal-text" class="text-sm text-slate-600 leading-relaxed"></p>
+                <div class="flex gap-3 pt-2">
+                    <button onclick="closeConfirmModal()" class="flex-1 py-3 rounded-xl font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
+                        العودة للأسئلة
+                    </button>
+                    <button onclick="finishExam()" class="flex-1 py-3 rounded-xl font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white transition cursor-pointer">
+                        نعم، اعرض النتيجة
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- شاشة النتيجة النهائية وشهادة التقدير -->
+        <section id="result-screen" class="hidden max-w-4xl mx-auto space-y-6">
+            
+            <!-- شهادة التقدير التفاعلية -->
+            <div id="certificate-section" class="bg-white rounded-3xl shadow-2xl border-8 border-double border-brand-700 p-6 sm:p-10 text-center relative overflow-hidden">
+                <!-- زخارف الزوايا -->
+                <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-brand-600/20 to-transparent rounded-bl-full"></div>
+                <div class="absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-tr from-sky-500/20 to-transparent rounded-tr-full"></div>
+
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 text-white text-3xl shadow-lg mb-3">
+                    <i class="fa-solid fa-award"></i>
+                </div>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-brand-900 mb-1">شهادة تقدير وتفوق</h2>
+                <p class="text-xs sm:text-sm font-bold text-sky-600 mb-6">في مادة الكمبيوتر وتكنولوجيا المعلومات والاتصالات • الصف الثاني الإعدادي</p>
+
+                <p class="text-slate-600 text-sm sm:text-base mb-2">تشهد منصة الاختبارات التفاعلية بأن الطالب / الطالبة:</p>
+                <div id="cert-student-name" class="text-2xl sm:text-3xl font-extrabold text-brand-700 border-b-2 border-dashed border-brand-300 inline-block px-8 py-2 mb-5">
+                    طالب متفوق
+                </div>
+
+                <p id="cert-message" class="text-slate-700 text-sm sm:text-base max-w-2xl mx-auto mb-6 leading-relaxed font-semibold">
+                    قد أتم بنجاح الاختبار الشامل على المنهج وحقق نتيجة متميزة تعكس اجتهاده وتفوقه العلمي.
+                </p>
+
+                <!-- بطاقات الإحصائيات -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-3xl mx-auto mb-8">
+                    <div class="bg-brand-50 border border-brand-200 rounded-2xl p-3 sm:p-4">
+                        <div class="text-xs text-slate-500 font-bold mb-1">الدرجة النهائية</div>
+                        <div id="res-score" class="text-xl sm:text-2xl font-extrabold text-brand-800">0 / 100</div>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 sm:p-4">
+                        <div class="text-xs text-slate-500 font-bold mb-1">النسبة المئوية</div>
+                        <div id="res-percent" class="text-xl sm:text-2xl font-extrabold text-emerald-700">0%</div>
+                    </div>
+                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 sm:p-4">
+                        <div class="text-xs text-slate-500 font-bold mb-1">التقدير العام</div>
+                        <div id="res-grade" class="text-lg sm:text-xl font-extrabold text-amber-700">ممتاز</div>
+                    </div>
+                    <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3 sm:p-4">
+                        <div class="text-xs text-slate-500 font-bold mb-1">الزمن المستغرق</div>
+                        <div id="res-time" class="text-xl sm:text-2xl font-extrabold text-sky-800" dir="ltr">00:00</div>
+                    </div>
+                </div>
+
+                <!-- توقيع المعد -->
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-slate-200 text-xs sm:text-sm">
+                    <div class="text-slate-500 font-semibold">
+                        تاريخ الإصدار: <span id="cert-date" class="font-bold text-slate-700"></span>
+                    </div>
+                    <div class="text-center">
+                        <div class="font-extrabold text-brand-900 text-base">إعداد وتصميم: م/ محمد حمدي حسان</div>
+                        <div class="text-sky-600 font-bold" dir="ltr">01144800704</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- أزرار الإجراءات بعد النتيجة -->
+            <div class="flex flex-wrap items-center justify-center gap-3 no-print">
+                <button onclick="window.print()" class="px-6 py-3.5 rounded-2xl font-extrabold text-sm bg-brand-700 hover:bg-brand-800 text-white shadow-lg transition flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-print"></i>
+                    <span>طباعة / حفظ الشهادة PDF</span>
+                </button>
+                <button id="review-wrong-btn" onclick="showWrongAnswersReview()" class="px-6 py-3.5 rounded-2xl font-extrabold text-sm bg-rose-600 hover:bg-rose-700 text-white shadow-lg transition flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-magnifying-glass-minus"></i>
+                    <span>مراجعة الإجابات الخاطئة فقط</span>
+                </button>
+                <button onclick="resetToHome()" class="px-6 py-3.5 rounded-2xl font-extrabold text-sm bg-slate-800 hover:bg-slate-900 text-white shadow-lg transition flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    <span>اختبار جديد</span>
+                </button>
+            </div>
+
+            <!-- قسم مراجعة الإجابات الخاطئة -->
+            <div id="wrong-answers-container" class="hidden bg-white rounded-3xl shadow-xl border border-rose-100 p-6 sm:p-8 space-y-5 no-print">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                    <h3 class="text-xl font-extrabold text-rose-700 flex items-center gap-2">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        <span>مراجعة الأسئلة التي أخطأت بها أو لم تُجب عنها</span>
+                    </h3>
+                    <span id="wrong-count-badge" class="bg-rose-100 text-rose-800 text-xs font-extrabold px-3 py-1.5 rounded-xl"></span>
+                </div>
+                <div id="wrong-list" class="space-y-4"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- التذييل (Footer) -->
+    <footer class="bg-slate-900 text-slate-300 py-6 mt-12 border-t border-slate-800 no-print">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-right">
+            <div>
+                <p class="text-sm font-bold text-white">
+                    منصة المراجعة الشاملة - الكمبيوتر وتكنولوجيا المعلومات (الصف الثاني الإعدادي 2026-2027)
+                </p>
+                <p class="text-xs text-slate-400 mt-1">
+                    جميع الأسئلة مستخرجة بدقة من كتاب الوزارة المطور (الوحدة الأولى والوحدة الثانية)
+                </p>
+            </div>
+            <div class="bg-slate-800/80 border border-slate-700 px-4 py-2.5 rounded-2xl flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center font-bold">
+                    <i class="fa-solid fa-code"></i>
+                </div>
+                <div class="text-right">
+                    <div class="text-xs sm:text-sm font-extrabold text-amber-400">إعداد: م/ محمد حمدي حسان</div>
+                    <div class="text-xs font-bold text-sky-300" dir="ltr">Tel: 01144800704</div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- قاعدة بيانات الأسئلة الكاملة (100 سؤال) والمنطق البرمجي -->
+    <script>
+        /**
+         * قاعدة بيانات الأسئلة الـ 100 الكاملة بدون أي اختصار
+         * توزيع الأسئلة:
+         * - الوحدة الأولى (50 سؤالاً):
+         *   * الدرس 1: الأنظمة الذكية وتأثيرها على التغيرات المناخية (13 سؤالاً: 1 إلى 13)
+         *   * الدرس 2: التهديدات السيبرانية المتقدمة (13 سؤالاً: 14 إلى 26)
+         *   * الدرس 3: البيانات الضخمة Big Data (12 سؤالاً: 27 إلى 38)
+         *   * الدرس 4: البيانات الضخمة وعلاقتها بالذكاء الاصطناعي (12 سؤالاً: 39 إلى 50)
+         * - الوحدة الثانية (50 سؤالاً):
+         *   * الدرس 1: مبادئ تصميم واجهات احترافية شيقة UX/UI (13 سؤالاً: 51 إلى 63)
+         *   * الدرس 2: تنسيق صفحات الويب CSS (13 سؤالاً: 64 إلى 76)
+         *   * الدرس 3: مشروعي الرقمي لمدرستي HTML & CSS (12 سؤالاً: 77 إلى 88)
+         *   * الدرس 4: إنشاء موقعك الإلكتروني بالذكاء الاصطناعي (12 سؤالاً: 89 إلى 100)
+         */
+        const allQuestions = [
+            // ================= الوحدة الأولى - الدرس الأول (13 سؤالاً) =================
+            {
+                id: 1,
+                unit: "u1",
+                lesson: "u1-l1",
+                lessonName: "الوحدة 1 • الدرس 1: الأنظمة الذكية والتغيرات المناخية",
+                type: "mcq",
+                question: "ما الاسم الذي يطلق على الأنظمة التي تدمج بين إنترنت الأشياء (IoT) والذكاء الاصطناعي (AI) والروبوتات (Robotics) للعمل معاً؟",
+                options: [
+                    "الأنظمة الميكانيكية التقليدية",
+                    "الأنظمة الذكية المترابطة (Smart Connected Systems)",
+                    "أنظمة التشغيل المكتبية",
+                    "الأنظمة اليدوية المنفصلة"
+                ],
+                correct: 1,
+                explanation: "عند دمج IoT للاتصال، وAI للتفكير والتحليل، وRobotics للتنفيذ الحركي، نحصل على الأنظمة الذكية المترابطة."
+            },
+            {
+                id: 2,
+                unit: "u1",
+                lesson: "u1-l1",
+                lessonName: "الوحدة 1 • الدرس 1: الأنظمة الذكية والتغيرات المناخية",
+                type: "mcq",
+                question: "أي من التقنيات التالية تسمح للأجهزة المختلفة بالاتصال بالإنترنت وتبادل البيانات عبر أجهزة الاستشعار؟",
+                options: [
+                    "إنترنت الأشياء (IoT)",
+                    "الواقع الافتراضي (VR)",
+                    "الروبوتات (Robotics)",
+                    "تشفير البيانات (Encryption)"
+                ],
+                correct: 0,
+                explanation: "إنترنت الأشياء (IoT) هو المسؤول عن ربط الأجهزة وأجهزة الاستشعار بالإنترنت لتبادل البيانات وإرسالها."
+            },
+            {
+                id: 3,
+                unit: "u1",
+                lesson: "u1-l1",
+                lessonName: "الوحدة 1 • الدرس 1: الأنظمة الذكية والتغيرات المناخية",
+                type: "mcq",
+                question: "عند تعطل سيارة ذكية في الطريق، ما هو المكون المسؤول عن تحليل بيانات العطل واقتراح السبب المحتمل والحل المناسب؟",
+                options: [
+                    "أجهزة الاستشعار فقط",
+                    "الذكاء الاصطناعي (AI)",
+                    "نظام تحديد المواقع GPS",
+                    "غطاء محرك السيارة"
+                ],
+                correct: 1,
+                explanation: "يقوم الذكاء الاصطناعي (AI) بتحليل البيانات الواردة من المستشعرات لتشخيص السبب واتخاذ القرار المناسب."
+            },
+            {
+                id: 4,
+                unit: "u1",
+                lesson: "u1-l1",
+                lessonName: "الوحدة 1 • الدرس 1: الأنظمة الذكية والتغيرات المناخية",
+                type: "mcq",
+                question: "في تطبيقات المساعد الصوتي (Voice Assistant) مثل الرد على سؤال عن الطقس، أي مكون من مكونات الأنظمة الذكية لا يكون موجوداً؟",
+                options: [
+                    "الذكاء الاصطناعي (AI)",
+                    "إنترنت الأشياء (IoT)",
+                    "الروبوتات (Robotics) لأن الجهاز لا يتحرك",
+                    "الميكروفون ومكبر الصوت"
+                ],
+                correct: 2,
+                explanation: "في المساعد الصوتي، يعتمد النظام على IoT للوصول للإنترنت وAI لفهم السؤال والرد، بينما لا توجد روبوتات لعدم وجود حركة مادية."
+            },
+            {
+                id: 5,
+                unit: "u1",
+                lesson: "u1-l1",
+                lessonName: "الوحدة 1 • الدرس 1: الأنظمة الذكية والتغيرات المناخية",
+                type: "mcq",
+                question: "كيف تساهم الأنظمة الذكية في مواجهة مشكلة الجفاف ونقص المياه في الزراعة الذكية؟",
+                options: [
+                    "تقيس أجهزة IoT رطوبة التربة، ويحسب AI كمية الماء المناسبة، وتقوم الروبوتات بالري التلقائي",
+                    "إيقاف الزراعة تماماً في المناطق الجافة",
+                    "ري الأرض بكميات كبيرة من المياه طوال اليوم دون توقف",
+                    "الاعتماد على مياه الأمطار فقط دون تدخل تقني"
+                ],
+                correct: 0,
+                explanation: "تتكامل التقنيات الثلاث لقياس رطوبة التربة بدقة وحساب الكمية اللازمة من المياه وري النباتات تلقائياً عند الحاجة فقط."
+            },
+            {
+                id: 6,
+                unit: "u1",
+                lesson: "u1-l1",
+                lessonName: "الوحدة 1 • الدرس 1: الأنظمة الذكية والتغيرات المناخية",
+                type: "mcq",
+                question: "ما هو السبب الرئيسي لظاهرة ارتفاع درجة حرارة الأرض (الاحتباس الحراري)؟",
+                options: [
+                    "كثرة زراعة الأشجار والغابات",
+                    "زيادة الغازات الضارة مثل ثاني أكسيد الكربون الناتجة عن المصانع والسيارات",
+                    "استخدام الروبوتات في تنظيف المنازل",
+                    "انخفاض عدد السيارات في المدن"
+                ],
+                correct: 1,
+                explanation: "يحدث الاحتباس الحراري نتيجة زيادة انبعاثات الغازات الضارة مثل ثاني أكسيد الكربون من المصانع وعوادم السيارات."
+            },
+            {
+                id: 7,
+                unit: "u1",
+                lesson: "u1-l1",
+                lessonName: "الوحدة 1 • الدرس 1: الأنظمة الذكية والتغيرات المناخية",
+                type: "mcq",
+                question: "في حالات الفيضانات والأمطار الغزيرة، ما هو الدور الذي تقوم به الروبوتات (Robotics)؟",
+                options: [
+                    "قياس سرعة الرياح عبر الأقمار الصناعية",
+                    "المساعدة في تصريف المياه أو إنقاذ الأشخاص في الحالات الطارئة",
+                    "إرسال إشعارات نصية للهواتف المحمولة",
+                    "زيادة كمية الأمطار المتساقطة"
+                ],
+                correct: 1,
+                explanation: "تتدخل الروبوتات ميدانياً لتنفيذ المهام الصعبة مثل تصريف المياه المتراكمة وإنقاذ المتضررين."
+            },
+            {
+                id: 8,
+                unit: "u1",
+                lesson: "u1-l1",
+                lessonName: "الوحدة 1 • الدرس 1: الأنظمة الذكية والتغيرات المناخية",
+                type: "mcq",
+                question: "ما العيب الرئيسي الذي قد يواجه استخدام الروبوتات في مجال رعاية كبار السن؟",
+                options: [
+                    "عدم قدرتها على تذكيرهم بمواعيد الأدوية",
+                    "عدم القدرة على توفير الدعم العاطفي والمشاعر الإنسانية مثل البشر",
+                    "زيادة استهلاك المياه في المنزل",
+                    "عدم قدرتها على طلب المساعدة في الطوارئ"
+                ],
+                correct: 1,
+                explanation: "رغم كفاءة الروبوتات في التذكير بالمواعيد وطلب الطوارئ، إلا أنها تفتقر للتعاطف الإنساني الحقيقي."
+            },
+            {
+                id: 9,
+                unit: "u1",
+                lesson: "u1-l1",
+                lessonName: "الوحدة 1 • الدرس 1: الأنظمة الذكية والتغيرات المناخية",
+                type: "mcq",
+                question: "ما التحدي الأكبر الذي يواجه تطبيق الأنظمة الذكية المترابطة على نطاق واسع في المدن؟",
+                options: [
+                    "التكلفة المالية العالية واحتياجات الصيانة المستمرة",
+                    "عدم وجود فائدة منها للبيئة",
+                    "تسببها في زيادة التلوث البيئي",
+                    "عدم إمكانية ربطها بالإنترنت"
+                ],
+                correct: 0,
+                explanation: "تتطلب البنية التحتية للأنظمة الذكية المترابطة تكلفة إنشاء مرتفعة وصيانة دورية متخصصة."
+            },
+            {
+                id: 10,
+                unit: "u1",
+                lesson: "u1-l1",
+                lessonName: "الوحدة 1 • الدرس 1: الأنظمة الذكية والتغيرات المناخية",
+                type: "tf",
+                question: "تستطيع أجهزة إنترنت الأشياء (IoT) بمفردها تحليل البيانات واتخاذ قرارات ذكية دون الحاجة إلى الذكاء الاصطناعي (AI).",
+                options: ["صواب", "خطأ"],
+                correct: 1,
+                explanation: "خطأ؛ إنترنت الأشياء يجمع البيانات وينقلها فقط، أما التحليل واتخاذ القرار فهو وظيفة الذكاء الاصطناعي (AI)."
+            },
+            {
+                id: 11,
+                unit: "u1",
+                lesson: "u1-l1",
+                lessonName: "الوحدة 1 • الدرس 1: الأنظمة الذكية والتغيرات المناخية",
+                type: "tf",
+                question: "في السيارة الذكية (Smart Car)، تتحكم تقنية الروبوتات في حركة السيارة مثل التوقف التلقائي عند عبور طفل للطريق فجأة.",
+                options: ["صواب", "خطأ"],
+                correct: 0,
+                explanation: "صواب؛ حيث يراقب AI الطريق، وتنفذ أنظمة التحكم الروبوتية أمر التوقف أو تغيير الاتجاه لحماية الركاب والمارة."
+            },
+            {
+                id: 12,
+                unit: "u1",
+                lesson: "u1-l1",
+                lessonName: "الوحدة 1 • الدرس 1: الأنظمة الذكية والتغيرات المناخية",
+                type: "tf",
+                question: "تساهم الأنظمة الذكية في الحد من ظاهرة ذوبان الجليد في القطبين من خلال مراقبة سرعة الذوبان وتوقع المخاطر واقتراح حلول للوقاية.",
+                options: ["صواب", "خطأ"],
+                correct: 0,
+                explanation: "صواب؛ ترسل المستشعرات والروبوتات بيانات دقيقة للعلماء ويحللها الذكاء الاصطناعي للتنبؤ بمعدلات الذوبان."
+            },
+            {
+                id: 13,
+                unit: "u1",
+                lesson: "u1-l1",
+                lessonName: "الوحدة 1 • الدرس 1: الأنظمة الذكية والتغيرات المناخية",
+                type: "tf",
+                question: "مستقبل الأنظمة الذكية يعني أنها ستحل تماماً محل البشر في جميع المجالات ولن نحتاج إلى ضوابط أخلاقية لاستخدامها.",
+                options: ["صواب", "خطأ"],
+                correct: 1,
+                explanation: "خطأ؛ الأنظمة الذكية هي أدوات مساعدة لتحسين جودة الحياة وتحتاج دائماً إلى إشراف بشري وضوابط أخلاقية."
+            },
+
+            // ================= الوحدة الأولى - الدرس الثاني (13 سؤالاً) =================
+            {
+                id: 14,
+                unit: "u1",
+                lesson: "u1-l2",
+                lessonName: "الوحدة 1 • الدرس 2: التهديدات السيبرانية المتقدمة",
+                type: "mcq",
+                question: "ما المقصود بالتهديدات السيبرانية المتقدمة (Advanced Cyber Threats)؟",
+                options: [
+                    "برامج مجانية لتسريع أداء جهاز الكمبيوتر",
+                    "هجمات مخططة بعناية فائقة تستغل نقاط الضعف في الأنظمة أو سلوك المستخدمين لسرقة البيانات أو إلحاق الضرر",
+                    "تحديثات دورية لنظام التشغيل",
+                    "أدوات لحماية الشبكات المنزلية من الفيروسات"
+                ],
+                correct: 1,
+                explanation: "التهديدات السيبرانية المتقدمة هي هجمات احترافية ومخططة تستهدف ثغرات الأنظمة أو تخدع المستخدمين."
+            },
+            {
+                id: 15,
+                unit: "u1",
+                lesson: "u1-l2",
+                lessonName: "الوحدة 1 • الدرس 2: التهديدات السيبرانية المتقدمة",
+                type: "mcq",
+                question: "نوع من البرامج الضارة يقوم بتشفير ملفاتك وجعلها غير قابلة للقراءة ويطالبك بدفع مبلغ مالي لاستعادتها:",
+                options: [
+                    "برامج مكافحة الفيروسات (Antivirus)",
+                    "برامج الفدية (Ransomware)",
+                    "جدران الحماية (Firewalls)",
+                    "تطبيقات تحرير النصوص"
+                ],
+                correct: 1,
+                explanation: "برامج الفدية (Ransomware) تشفر الملفات أو تقفل الجهاز وتبتز الضحية لدفع فدية مالية مقابل فك التشفير."
+            },
+            {
+                id: 16,
+                unit: "u1",
+                lesson: "u1-l2",
+                lessonName: "الوحدة 1 • الدرس 2: التهديدات السيبرانية المتقدمة",
+                type: "mcq",
+                question: "يُعرّف مفهوم 'الهندسة الاجتماعية' (Social Engineering) في مجال الأمن السيبراني بأنه:",
+                options: [
+                    "اختراق الأجهزة باستخدام أكواد برمجية معقدة فقط",
+                    "فن خداع الأشخاص والتلاعب بعقولهم لدفعهم إلى كشف معلومات سرية أو القيام بأفعال تعرض أمنهم للخطر",
+                    "بناء شبكات التواصل الاجتماعي",
+                    "تصميم واجهات المواقع الإلكترونية"
+                ],
+                correct: 1,
+                explanation: "الهندسة الاجتماعية هي اختراق للعقول وليس للأجهزة، حيث تعتمد على الخداع النفسي واستغلال ثقة الضحية."
+            },
+            {
+                id: 17,
+                unit: "u1",
+                lesson: "u1-l2",
+                lessonName: "الوحدة 1 • الدرس 2: التهديدات السيبرانية المتقدمة",
+                type: "mcq",
+                question: "أسلوب من أساليب الهندسة الاجتماعية يستهدف أشخاصاً محددين أو مؤسسات معينة برسائل تبدو شخصية ومقنعة بعد جمع بيانات مفصلة عنهم:",
+                options: [
+                    "التصيد الاحتيالي الموجه (Spear Phishing)",
+                    "هجمات الحرمان من الخدمة (DDoS)",
+                    "التحديث الأمني (Security Update)",
+                    "النسخ الاحتياطي (Backup)"
+                ],
+                correct: 0,
+                explanation: "التصيد الاحتيالي الموجه (Spear Phishing) يركز على ضحية محددة ويستخدم معلوماتها الشخصية لإقناعها بمصداقية الرسالة."
+            },
+            {
+                id: 18,
+                unit: "u1",
+                lesson: "u1-l2",
+                lessonName: "الوحدة 1 • الدرس 2: التهديدات السيبرانية المتقدمة",
+                type: "mcq",
+                question: "عندما يتصل بك شخص هاتفياً ويدّعي أنه موظف دعم فني في البنك ليحصل على بيانات حسابك، يُسمى هذا الأسلوب:",
+                options: [
+                    "الاستدراج (Baiting)",
+                    "انتحال الشخصية (Pretexting)",
+                    "تشفير البيانات (Encryption)",
+                    "التعلم الآلي (Machine Learning)"
+                ],
+                correct: 1,
+                explanation: "انتحال الشخصية (Pretexting) هو اختلاق سيناريو أو قصة وهمية والتظاهر بصفة رسمية لخداع الضحية."
+            },
+            {
+                id: 19,
+                unit: "u1",
+                lesson: "u1-l2",
+                lessonName: "الوحدة 1 • الدرس 2: التهديدات السيبرانية المتقدمة",
+                type: "mcq",
+                question: "قيام المهاجم بترك قرص ذاكرة (USB) مجاني في مكان عام لإغراء الضحايا بتوصيله بأجهزتهم وإصابتها ببرامج ضارة يُعد مثالاً على:",
+                options: [
+                    "الاستدراج (Baiting)",
+                    "التصيد الموجه (Spear Phishing)",
+                    "هجوم DDoS",
+                    "تحديث البرامج"
+                ],
+                correct: 0,
+                explanation: "الاستدراج (Baiting) يعتمد على تقديم طُعم أو شيء جذاب ومجاني لإغراء المستخدم بالنقر عليه أو استخدامه."
+            },
+            {
+                id: 20,
+                unit: "u1",
+                lesson: "u1-l2",
+                lessonName: "الوحدة 1 • الدرس 2: التهديدات السيبرانية المتقدمة",
+                type: "mcq",
+                question: "ما هو الهدف الأساسي من هجمات الحرمان من الخدمة الموزعة (DDoS)؟",
+                options: [
+                    "تشفير ملفات المستخدم وطلب فدية",
+                    "إبطاء أو تعطيل موقع ويب أو خدمة عبر الإنترنت ومنع المستخدمين الشرعيين من الوصول إليها",
+                    "تحسين سرعة استجابة الخوادم",
+                    "تصميم صفحات ويب جديدة"
+                ],
+                correct: 1,
+                explanation: "تهدف هجمات DDoS إلى إغراق الخادم بطلبات هائلة متزامنة لتعطيله وإيقاف الخدمة عن الزوار الحقيقيين."
+            },
+            {
+                id: 21,
+                unit: "u1",
+                lesson: "u1-l2",
+                lessonName: "الوحدة 1 • الدرس 2: التهديدات السيبرانية المتقدمة",
+                type: "mcq",
+                question: "ما المقصود بـ 'الشبكات الروبوتية' (Botnets) المستخدمة في تنفيذ هجمات DDoS؟",
+                options: [
+                    "مجموعة من الروبوتات الصناعية في المصانع",
+                    "شبكة من الأجهزة المخترقة التي يسيطر عليها المهاجم عن بُعد لإرسال كميات هائلة من الطلبات في وقت واحد",
+                    "خوادم آمنة تابعة لشركات الاتصالات",
+                    "برامج لمكافحة الفيروسات"
+                ],
+                correct: 1,
+                explanation: "الـ Botnets هي شبكة من الحواسيب والأجهزة المصابة التي يتحكم بها المخترق عن بعد لتوجيه هجوم منسق."
+            },
+            {
+                id: 22,
+                unit: "u1",
+                lesson: "u1-l2",
+                lessonName: "الوحدة 1 • الدرس 2: التهديدات السيبرانية المتقدمة",
+                type: "mcq",
+                question: "ماذا يعني مصطلح 'التحديثات الأمنية' (Security Updates) للبرامج وأنظمة التشغيل؟",
+                options: [
+                    "تغيير ألوان وخطوط واجهة المستخدم فقط",
+                    "إصلاح الثغرات الأمنية في البرامج والأجهزة لمنع استغلالها من قبل المخترقين",
+                    "حذف جميع الملفات الشخصية من الجهاز",
+                    "إيقاف الاتصال بشبكة الإنترنت"
+                ],
+                correct: 1,
+                explanation: "التحديثات الأمنية تسد الثغرات البرمجية التي قد يستغلها المخترقون للتسلل إلى الأجهزة والأنظمة."
+            },
+            {
+                id: 23,
+                unit: "u1",
+                lesson: "u1-l2",
+                lessonName: "الوحدة 1 • الدرس 2: التهديدات السيبرانية المتقدمة",
+                type: "tf",
+                question: "تعتمد الهندسة الاجتماعية بشكل أساسي على استغلال نقاط الضعف التقنية في البرمجيات وليس على خداع البشر.",
+                options: ["صواب", "خطأ"],
+                correct: 1,
+                explanation: "خطأ؛ الهندسة الاجتماعية تستهدف العامل البشري وتعتمد على خداع الأشخاص والتلاعب النفسي بهم."
+            },
+            {
+                id: 24,
+                unit: "u1",
+                lesson: "u1-l2",
+                lessonName: "الوحدة 1 • الدرس 2: التهديدات السيبرانية المتقدمة",
+                type: "tf",
+                question: "تنتشر برامج الفدية (Ransomware) غالباً عبر رسائل البريد الإلكتروني المشبوهة أو تنزيل برامج من مواقع غير موثوقة.",
+                options: ["صواب", "خطأ"],
+                correct: 0,
+                explanation: "صواب؛ الروابط الضارة والمرفقات المشبوهة والبرامج المقرصنة هي أكثر طرق انتشار برامج الفدية."
+            },
+            {
+                id: 25,
+                unit: "u1",
+                lesson: "u1-l2",
+                lessonName: "الوحدة 1 • الدرس 2: التهديدات السيبرانية المتقدمة",
+                type: "tf",
+                question: "تستهدف هجمات الحرمان من الخدمة الموزعة (DDoS) إرسال طلبات من جهاز واحد فقط لإيقاف المواقع الكبرى.",
+                options: ["صواب", "خطأ"],
+                correct: 1,
+                explanation: "خطأ؛ كلمة (موزعة Distributed) تعني أنها تنطلق من آلاف الأجهزة المخترقة (Botnets) في وقت واحد."
+            },
+            {
+                id: 26,
+                unit: "u1",
+                lesson: "u1-l2",
+                lessonName: "الوحدة 1 • الدرس 2: التهديدات السيبرانية المتقدمة",
+                type: "tf",
+                question: "يُعتبر المستخدم الواعي والحذر هو خط الدفاع الأول في حماية عالمه الرقمي من التهديدات السيبرانية.",
+                options: ["صواب", "خطأ"],
+                correct: 0,
+                explanation: "صواب؛ الوعي الرقمي وعدم النقر على الروابط المجهولة يحمي المستخدم من معظم الهجمات الاحتيالية."
+            },
+
+            // ================= الوحدة الأولى - الدرس الثالث (12 سؤالاً) =================
+            {
+                id: 27,
+                unit: "u1",
+                lesson: "u1-l3",
+                lessonName: "الوحدة 1 • الدرس 3: البيانات الضخمة Big Data",
+                type: "mcq",
+                question: "ما المقصود بمفهوم 'البيانات الضخمة' (Big Data)؟",
+                options: [
+                    "مجموعة صغيرة من الأرقام يمكن حسابها يدوياً",
+                    "مجموعة من البيانات الضخمة والمعقدة التي لا يمكن معالجتها بكفاءة باستخدام الأدوات التقليدية مثل برنامج Excel",
+                    "ملفات الصور المحفوظة على الهاتف الشخصي فقط",
+                    "جداول البيانات الورقية في المدارس"
+                ],
+                correct: 1,
+                explanation: "البيانات الضخمة تفوق قدرة البرامج التقليدية مثل Excel في التخزين والمعالجة وتتطلب تقنيات متقدمة."
+            },
+            {
+                id: 28,
+                unit: "u1",
+                lesson: "u1-l3",
+                lessonName: "الوحدة 1 • الدرس 3: البيانات الضخمة Big Data",
+                type: "mcq",
+                question: "أي من المصادر التالية يُعد مصدراً للبيانات الضخمة الجغرافية والمكانية؟",
+                options: [
+                    "سجلات الضرائب الحكومية",
+                    "الأقمار الصناعية وأجهزة تحديد المواقع GPS وتطبيقات الخرائط مثل Google Maps",
+                    "التعليقات على مقاطع الفيديو",
+                    "عمليات الشراء بالبطاقات الائتمانية"
+                ],
+                correct: 1,
+                explanation: "تجمع الأقمار الصناعية وأجهزة GPS بيانات مستمرة عن الطرق والازدحام المروري والمواقع الجغرافية."
+            },
+            {
+                id: 29,
+                unit: "u1",
+                lesson: "u1-l3",
+                lessonName: "الوحدة 1 • الدرس 3: البيانات الضخمة Big Data",
+                type: "mcq",
+                question: "في الخصائص الخمس للبيانات الضخمة (5Vs)، تشير خاصية 'السرعة' (Velocity) إلى:",
+                options: [
+                    "الكمية الهائلة من البيانات التي يتم تخزينها",
+                    "السرعة الفائقة التي يتم بها إنتاج البيانات وتدفقها ومعالجتها في الوقت الفعلي",
+                    "مدى دقة وصحة البيانات",
+                    "الفائدة الاقتصادية المستخلصة من البيانات"
+                ],
+                correct: 1,
+                explanation: "السرعة (Velocity) تعبر عن معدل توليد وتدفق البيانات السريع جداً مثل المعاملات البنكية ومنشورات التواصل."
+            },
+            {
+                id: 30,
+                unit: "u1",
+                lesson: "u1-l3",
+                lessonName: "الوحدة 1 • الدرس 3: البيانات الضخمة Big Data",
+                type: "mcq",
+                question: "أي من الخصائص الخمس للبيانات الضخمة (5Vs) تشير إلى موثوقية البيانات وجودتها وخلوها من الأخطاء؟",
+                options: [
+                    "الحجم (Volume)",
+                    "التنوع (Variety)",
+                    "الصحة / الموثوقية (Veracity)",
+                    "القيمة (Value)"
+                ],
+                correct: 2,
+                explanation: "الصحة (Veracity) تعني مدى دقة ومصداقية البيانات المجمعة، لأن البيانات غير الدقيقة تؤدي لقرارات خاطئة."
+            },
+            {
+                id: 31,
+                unit: "u1",
+                lesson: "u1-l3",
+                lessonName: "الوحدة 1 • الدرس 3: البيانات الضخمة Big Data",
+                type: "mcq",
+                question: "البيانات التي تكون منظمة ومرتبة في جداول ذات صفوف وأعمدة مثل قواعد البيانات التقليدية وبيانات العملاء تُسمى:",
+                options: [
+                    "البيانات غير الهيكلية (Unstructured Data)",
+                    "البيانات الهيكلية (Structured Data)",
+                    "البيانات العشوائية (Random Data)",
+                    "البيانات الصوتية (Audio Data)"
+                ],
+                correct: 1,
+                explanation: "البيانات الهيكلية (Structured Data) هي بيانات منظمة بدقة في جداول (صفوف وأعمدة) يسهل البحث فيها."
+            },
+            {
+                id: 32,
+                unit: "u1",
+                lesson: "u1-l3",
+                lessonName: "الوحدة 1 • الدرس 3: البيانات الضخمة Big Data",
+                type: "mcq",
+                question: "تُعد النصوص والصور ومقاطع الفيديو والمنشورات على وسائل التواصل الاجتماعي أمثلة على:",
+                options: [
+                    "البيانات الهيكلية (Structured Data)",
+                    "البيانات غير الهيكلية (Unstructured Data)",
+                    "جداول البيانات الحسابية",
+                    "سجلات الضرائب المرتبة"
+                ],
+                correct: 1,
+                explanation: "الصور والفيديوهات والنصوص الحرة لا تتبع تنسيق الجداول الثابت لذا تُصنف كبيانات غير هيكلية."
+            },
+            {
+                id: 33,
+                unit: "u1",
+                lesson: "u1-l3",
+                lessonName: "الوحدة 1 • الدرس 3: البيانات الضخمة Big Data",
+                type: "mcq",
+                question: "لماذا تُعد رسائل البريد الإلكتروني (Emails) مثالاً جيداً على 'البيانات شبه الهيكلية' (Semi-Structured Data)؟",
+                options: [
+                    "لأنها تحتوي على صور فقط",
+                    "لأنها تجمع بين عناصر منظمة (مثل المرسل والمستلم والتاريخ) ونص حر غير منظم في محتوى الرسالة",
+                    "لأنها تُحفظ في جداول Excel فقط",
+                    "لأنها لا تحتوي على أي نصوص"
+                ],
+                correct: 1,
+                explanation: "البيانات شبه الهيكلية مزيج من النوعين؛ فالبريد الإلكتروني له حقول منظمة (المرسل، التاريخ) ومحتوى نصي غير هيكلي."
+            },
+            {
+                id: 34,
+                unit: "u1",
+                lesson: "u1-l3",
+                lessonName: "الوحدة 1 • الدرس 3: البيانات الضخمة Big Data",
+                type: "mcq",
+                question: "ما المقصود بخاصية 'القيمة' (Value) ضمن خصائص البيانات الضخمة الخمس؟",
+                options: [
+                    "حجم المساحة التخزينية بالتيرابايت",
+                    "الفائدة العملية والمعلومات المفيدة التي يمكن استخلاصها من تحليل البيانات لاتخاذ قرارات أفضل",
+                    "تعدد صيغ الملفات المجمعة",
+                    "سرعة اتصال الإنترنت"
+                ],
+                correct: 1,
+                explanation: "لا فائدة من جمع كميات ضخمة من البيانات ما لم يتم تحليلها لاستخراج قيمة حقيقية تفيد المؤسسات والأفراد."
+            },
+            {
+                id: 35,
+                unit: "u1",
+                lesson: "u1-l3",
+                lessonName: "الوحدة 1 • الدرس 3: البيانات الضخمة Big Data",
+                type: "tf",
+                question: "يمكن معالجة وتحليل جميع أنواع البيانات الضخمة بسهولة وكفاءة عالية باستخدام برنامج الجداول الحسابية التقليدي Excel.",
+                options: ["صواب", "خطأ"],
+                correct: 1,
+                explanation: "خطأ؛ البيانات الضخمة تفوق في حجمها وسرعتها وتنوعها قدرات البرامج التقليدية مثل Excel."
+            },
+            {
+                id: 36,
+                unit: "u1",
+                lesson: "u1-l3",
+                lessonName: "الوحدة 1 • الدرس 3: البيانات الضخمة Big Data",
+                type: "tf",
+                question: "تُعتبر البيانات التي يتم الحصول عليها من وسائل التواصل الاجتماعي موثوقة وصحيحة بنسبة 100% دائماً.",
+                options: ["صواب", "خطأ"],
+                correct: 1,
+                explanation: "خطأ؛ قد تحتوي بيانات التواصل الاجتماعي على شائعات أو معلومات غير دقيقة، لذا يجب التحقق من صحتها (Veracity)."
+            },
+            {
+                id: 37,
+                unit: "u1",
+                lesson: "u1-l3",
+                lessonName: "الوحدة 1 • الدرس 3: البيانات الضخمة Big Data",
+                type: "tf",
+                question: "تُعد الساعات الذكية والأجهزة المتصلة بالإنترنت (IoT) من المصادر المستمرة لتوليد البيانات الضخمة.",
+                options: ["صواب", "خطأ"],
+                correct: 0,
+                explanation: "صواب؛ الساعات الذكية تقيس ضربات القلب والنشاط البدني والموقع وترسل بيانات مستمرة."
+            },
+            {
+                id: 38,
+                unit: "u1",
+                lesson: "u1-l3",
+                lessonName: "الوحدة 1 • الدرس 3: البيانات الضخمة Big Data",
+                type: "tf",
+                question: "تشير خاصية 'التنوع' (Variety) في البيانات الضخمة إلى اشتمالها على بيانات هيكلية وغير هيكلية وشبه هيكلية.",
+                options: ["صواب", "خطأ"],
+                correct: 0,
+                explanation: "صواب؛ التنوع يعني اختلاف أشكال البيانات بين جداول منظمة، نصوص، صور، فيديوهات، ورسائل بريد إلكتروني."
+            },
+
+            // ================= الوحدة الأولى - الدرس الرابع (12 سؤالاً) =================
+            {
+                id: 39,
+                unit: "u1",
+                lesson: "u1-l4",
+                lessonName: "الوحدة 1 • الدرس 4: البيانات الضخمة والذكاء الاصطناعي",
+                type: "mcq",
+                question: "ما هو الترتيب الصحيح لمراحل معالجة البيانات الضخمة؟",
+                options: [
+                    "التحليل ← التجميع ← التنظيف ← التخزين ← الاستخلاص",
+                    "تجميع البيانات ← تخزين البيانات ← تنظيف البيانات ← تحليل البيانات ← استخلاص المعلومات",
+                    "استخلاص المعلومات ← تنظيف البيانات ← تجميع البيانات ← التخزين",
+                    "تنظيف البيانات ← التحليل ← التخزين ← التجميع"
+                ],
+                correct: 1,
+                explanation: "تبدأ المعالجة بتجميع البيانات، ثم تخزينها، ثم تنظيفها من الأخطاء، ثم تحليلها، وأخيراً استخلاص المعلومات القيمة."
+            },
+            {
+                id: 40,
+                unit: "u1",
+                lesson: "u1-l4",
+                lessonName: "الوحدة 1 • الدرس 4: البيانات الضخمة والذكاء الاصطناعي",
+                type: "mcq",
+                question: "ماذا يُقصد بمرحلة 'تنظيف البيانات' (Data Cleaning) في معالجة البيانات الضخمة؟",
+                options: [
+                    "مسح جميع البيانات من الخوادم السحابية",
+                    "التعامل مع الأخطاء والتكرار والبيانات غير الصحيحة أو الناقصة للتأكد من جودتها قبل التحليل",
+                    "طباعة البيانات على أوراق",
+                    "تشفير البيانات بكلمة مرور"
+                ],
+                correct: 1,
+                explanation: "تنظيف البيانات خطوة حيوية لإزالة القيم المكررة أو الخاطئة لضمان دقة نتائج التحليل لاحقاً."
+            },
+            {
+                id: 41,
+                unit: "u1",
+                lesson: "u1-l4",
+                lessonName: "الوحدة 1 • الدرس 4: البيانات الضخمة والذكاء الاصطناعي",
+                type: "mcq",
+                question: "كيف تساعد البيانات الضخمة في تحسين دقة نماذج الذكاء الاصطناعي وتقليل مشكلة 'التجهيز الزائد' (Overfitting)؟",
+                options: [
+                    "من خلال تدريب النماذج على مجموعة واسعة ومتنوعة من السيناريوهات والظروف الحقيقية",
+                    "من خلال تقليل عدد البيانات المستخدمة في التدريب",
+                    "بإيقاف تحديث نماذج الذكاء الاصطناعي",
+                    "بالاعتماد على بيانات مكررة فقط"
+                ],
+                correct: 0,
+                explanation: "التدريب على بيانات ضخمة ومتنوعة يجعل نموذج الذكاء الاصطناعي قادراً على التعميم والتعامل مع مواقف جديدة بدقة."
+            },
+            {
+                id: 42,
+                unit: "u1",
+                lesson: "u1-l4",
+                lessonName: "الوحدة 1 • الدرس 4: البيانات الضخمة والذكاء الاصطناعي",
+                type: "mcq",
+                question: "أي من تطبيقات الذكاء الاصطناعي المتقدمة يتطلب مجموعات بيانات نصية ضخمة جداً لتعلم فهم اللغة البشرية وتوليدها مثل نماذج (GPT)؟",
+                options: [
+                    "الرؤية الحاسوبية (Computer Vision)",
+                    "معالجة اللغة الطبيعية (NLP)",
+                    "الروبوتات الميكانيكية",
+                    "تخزين البيانات السحابي"
+                ],
+                correct: 1,
+                explanation: "معالجة اللغة الطبيعية (Natural Language Processing - NLP) تمكّن الحاسوب من فهم النصوص والكلام البشري وتوليده."
+            },
+            {
+                id: 43,
+                unit: "u1",
+                lesson: "u1-l4",
+                lessonName: "الوحدة 1 • الدرس 4: البيانات الضخمة والذكاء الاصطناعي",
+                type: "mcq",
+                question: "تعتمد تطبيقات التعرف على الوجوه واكتشاف الأشياء في الصور والفيديوهات على تقنية:",
+                options: [
+                    "الرؤية الحاسوبية (Computer Vision)",
+                    "معالجة النصوص فقط",
+                    "التجارة الإلكترونية",
+                    "جدران الحماية"
+                ],
+                correct: 0,
+                explanation: "الرؤية الحاسوبية (Computer Vision) تدرب النماذج على ملايين الصور والفيديوهات لتمييز الوجوه والأجسام."
+            },
+            {
+                id: 44,
+                unit: "u1",
+                lesson: "u1-l4",
+                lessonName: "الوحدة 1 • الدرس 4: البيانات الضخمة والذكاء الاصطناعي",
+                type: "mcq",
+                question: "كيف تستفيد منصات التجارة الإلكترونية من البيانات الضخمة والذكاء الاصطناعي؟",
+                options: [
+                    "فهم سلوك العملاء وتقديم توصيات مخصصة للمنتجات وضبط الأسعار لزيادة المبيعات",
+                    "إغلاق المتاجر الإلكترونية في عطلة نهاية الأسبوع",
+                    "منع العملاء من البحث عن المنتجات",
+                    "حذف سجل مشتريات المستخدمين"
+                ],
+                correct: 0,
+                explanation: "تحلل المتاجر الإلكترونية بيانات التصفح والشراء لاقتراح منتجات تناسب اهتمامات كل عميل."
+            },
+            {
+                id: 45,
+                unit: "u1",
+                lesson: "u1-l4",
+                lessonName: "الوحدة 1 • الدرس 4: البيانات الضخمة والذكاء الاصطناعي",
+                type: "mcq",
+                question: "تحليل البيانات الضخمة للسجلات الطبية لتشخيص الأمراض وتطوير خطط علاجية مخصصة يُعد مثالاً على:",
+                options: [
+                    "اكتشاف الرؤى والأنماط المخفية",
+                    "هجمات الحرمان من الخدمة",
+                    "تصميم واجهات المواقع",
+                    "تنظيف القرص الصلب"
+                ],
+                correct: 0,
+                explanation: "يساعد الذكاء الاصطناعي في اكتشاف أنماط طبية دقيقة داخل ملايين السجلات يصعب على البشر ملاحظتها بسهولة."
+            },
+            {
+                id: 46,
+                unit: "u1",
+                lesson: "u1-l4",
+                lessonName: "الوحدة 1 • الدرس 4: البيانات الضخمة والذكاء الاصطناعي",
+                type: "mcq",
+                question: "يُشبه الكتاب العلاقة بين البيانات الضخمة والذكاء الاصطناعي بأن البيانات الضخمة هي:",
+                options: [
+                    "المادة الخام التي يتغذى عليها الذكاء الاصطناعي ليتعلم ويعمل",
+                    "العدو الأول للذكاء الاصطناعي",
+                    "بديل يغني عن وجود الخوارزميات",
+                    "أداة لتعطيل الحواسيب"
+                ],
+                correct: 0,
+                explanation: "البيانات الضخمة هي الغذاء والمادة الخام للذكاء الاصطناعي؛ وبدونها يصبح AI مجرد خوارزميات نظرية بلا خبرة."
+            },
+            {
+                id: 47,
+                unit: "u1",
+                lesson: "u1-l4",
+                lessonName: "الوحدة 1 • الدرس 4: البيانات الضخمة والذكاء الاصطناعي",
+                type: "tf",
+                question: "تتم عملية استخلاص المعلومات القيمة قبل مرحلة تحليل البيانات الضخمة وتنظيفها.",
+                options: ["صواب", "خطأ"],
+                correct: 1,
+                explanation: "خطأ؛ استخلاص المعلومات هو المرحلة الأخيرة التي تأتي بعد التجميع والتخزين والتنظيف والتحليل."
+            },
+            {
+                id: 48,
+                unit: "u1",
+                lesson: "u1-l4",
+                lessonName: "الوحدة 1 • الدرس 4: البيانات الضخمة والذكاء الاصطناعي",
+                type: "tf",
+                question: "تُستخدم البيانات الضخمة في مجال الأمن السيبراني لمراقبة حركة الشبكات واكتشاف الأنماط غير الطبيعية والهجمات مبكراً.",
+                options: ["صواب", "خطأ"],
+                correct: 0,
+                explanation: "صواب؛ تحليل حركة البيانات الضخمة على الشبكة يكشف محاولات الاختراق والهجمات فور حدوثها."
+            },
+            {
+                id: 49,
+                unit: "u1",
+                lesson: "u1-l4",
+                lessonName: "الوحدة 1 • الدرس 4: البيانات الضخمة والذكاء الاصطناعي",
+                type: "tf",
+                question: "تسمح تدفقات البيانات الضخمة في الوقت الفعلي لنماذج الذكاء الاصطناعي بالتعلم والتكيف المستمر وتحسين أدائها بمرور الوقت.",
+                options: ["صواب", "خطأ"],
+                correct: 0,
+                explanation: "صواب؛ التعلم المستمر يعتمد على تغذية النماذج بالبيانات الحديثة أولاً بأول."
+            },
+            {
+                id: 50,
+                unit: "u1",
+                lesson: "u1-l4",
+                lessonName: "الوحدة 1 • الدرس 4: البيانات الضخمة والذكاء الاصطناعي",
+                type: "tf",
+                question: "تؤدي البيانات الضخمة وخوارزميات التعلم الآلي إلى أتمتة المهام في مجالات مثل خدمة العملاء والخدمات اللوجستية والمالية.",
+                options: ["صواب", "خطأ"],
+                correct: 0,
+                explanation: "صواب؛ التعرف على الأنماط يمكّن الأنظمة من اتخاذ قرارات روتينية تلقائياً دون تدخل بشري."
+            },
+
+            // ================= الوحدة الثانية - الدرس الأول (13 سؤالاً) =================
+            {
+                id: 51,
+                unit: "u2",
+                lesson: "u2-l1",
+                lessonName: "الوحدة 2 • الدرس 1: مبادئ تصميم واجهات المواقع UX/UI",
+                type: "mcq",
+                question: "ما هو التركيز الأساسي لتصميم 'تجربة المستخدم' (UX - User Experience)؟",
+                options: [
+                    "اختيار ألوان الأزرار فقط",
+                    "سهولة استخدام المنتج أو الموقع وفعاليته وشعور المستخدم بالراحة والرضا أثناء التنقل فيه",
+                    "كتابة أكواد الخوادم الخلفية",
+                    "زيادة عدد الإعلانات في الصفحة"
+                ],
+                correct: 1,
+                explanation: "تصميم تجربة المستخدم (UX) يركز على رحلة المستخدم وسهولة وصوله لما يريد وشعوره بالرضا."
+            },
+            {
+                id: 52,
+                unit: "u2",
+                lesson: "u2-l1",
+                lessonName: "الوحدة 2 • الدرس 1: مبادئ تصميم واجهات المواقع UX/UI",
+                type: "mcq",
+                question: "ما هو التركيز الأساسي لتصميم 'واجهة المستخدم' (UI - User Interface)؟",
+                options: [
+                    "المظهر البصري الجذاب والمرئي للموقع مثل الألوان والخطوط وتنسيق الأزرار",
+                    "سرعة اتصال الإنترنت لدى المستخدم",
+                    "تخزين البيانات في السحابة",
+                    "حماية الموقع من الفيروسات"
+                ],
+                correct: 0,
+                explanation: "واجهة المستخدم (UI) تهتم بالشكل الجمالي والعناصر البصرية التي يراها المستخدم ويتفاعل معها."
+            },
+            {
+                id: 53,
+                unit: "u2",
+                lesson: "u2-l1",
+                lessonName: "الوحدة 2 • الدرس 1: مبادئ تصميم واجهات المواقع UX/UI",
+                type: "mcq",
+                question: "في مثال المطعم المذكور بالكتاب لتوضيح الفرق بين UI و UX، فإن ديكور المطعم وألوانه وواجهته الجذابة تمثل:",
+                options: [
+                    "تجربة المستخدم (UX)",
+                    "واجهة المستخدم (UI)",
+                    "برمجة قواعد البيانات",
+                    "الأمن السيبراني"
+                ],
+                correct: 1,
+                explanation: "الديكور والشكل الجذاب هو (UI)، بينما جودة الطعام والخدمة وسهولة الطلب تمثل تجربة المستخدم (UX)."
+            },
+            {
+                id: 54,
+                unit: "u2",
+                lesson: "u2-l1",
+                lessonName: "الوحدة 2 • الدرس 1: مبادئ تصميم واجهات المواقع UX/UI",
+                type: "mcq",
+                question: "أي من المبادئ التالية يُعد من المبادئ الأساسية لتصميم تجربة المستخدم (UX)؟",
+                options: [
+                    "سهولة التنقل (Navigation) والوضوح (Clarity) والتناسق (Consistency)",
+                    "استخدام خطوط مزخرفة وصغيرة يصعب قراءتها",
+                    "تغيير شكل الأزرار في كل صفحة لإرباك الزائر",
+                    "إخفاء القائمة الرئيسية للموقع"
+                ],
+                correct: 0,
+                explanation: "مبادئ UX الأساسية تشمل سهولة التنقل للوصول للمعلومة بسرعة، ووضوح المحتوى، وتناسق التصميم."
+            },
+            {
+                id: 55,
+                unit: "u2",
+                lesson: "u2-l1",
+                lessonName: "الوحدة 2 • الدرس 1: مبادئ تصميم واجهات المواقع UX/UI",
+                type: "mcq",
+                question: "ماذا يعني مبدأ 'التناسق' (Consistency) في تصميم UX/UI؟",
+                options: [
+                    "استخدام ألوان وأشكال مختلفة تماماً لكل زر في الموقع",
+                    "الحفاظ على نفس الأسلوب والنمط الموحد للأزرار والألوان والخطوط في جميع صفحات الموقع",
+                    "تغيير تصميم الموقع كل ساعة",
+                    "وضع جميع النصوص في سطر واحد"
+                ],
+                correct: 1,
+                explanation: "التناسق يجعل العناصر مألوفة للمستخدم في كل صفحات الموقع مما يسهل عليه التفاعل دون حيرة."
+            },
+            {
+                id: 56,
+                unit: "u2",
+                lesson: "u2-l1",
+                lessonName: "الوحدة 2 • الدرس 1: مبادئ تصميم واجهات المواقع UX/UI",
+                type: "mcq",
+                question: "أي من الأمثلة التالية يوضح 'تصميم تنقل مربك' (Poor Navigation) يضر بتجربة المستخدم؟",
+                options: [
+                    "قائمة رئيسية بأزرار واضحة مثل (الرئيسية، الكتب، اتصل بنا)",
+                    "قائمة متداخلة ومزدحمة بالكثير من العناصر الفرعية غير المنظمة",
+                    "شريط بحث في مكان ظاهر أعلى الصفحة",
+                    "تقسيم الصفحة إلى أقسام منطقية"
+                ],
+                correct: 1,
+                explanation: "القوائم المتداخلة والمزدحمة تشتت المستخدم وتمنعه من الوصول السريع لما يبحث عنه."
+            },
+            {
+                id: 57,
+                unit: "u2",
+                lesson: "u2-l1",
+                lessonName: "الوحدة 2 • الدرس 1: مبادئ تصميم واجهات المواقع UX/UI",
+                type: "mcq",
+                question: "من مبادئ تصميم واجهة المستخدم (UI) اختيار 'الألوان'؛ أي مما يلي يُعد اختياراً صحيحاً؟",
+                options: [
+                    "استخدام ألوان متناسقة وهادئة ومريحة للعين (مثل الأزرق والرمادي والأبيض)",
+                    "استخدام أكبر عدد ممكن من الألوان الصارخة كالأحمر والأصفر والبنفسجي معاً",
+                    "جعل لون النص مطابقاً للون الخلفية",
+                    "عدم الاهتمام بتباين الألوان"
+                ],
+                correct: 0,
+                explanation: "الألوان الهادئة والمتناسقة تريح عين الزائر وتترك انطباعاً احترافياً، بينما الألوان الصارخة تسبب التشتيت."
+            },
+            {
+                id: 58,
+                unit: "u2",
+                lesson: "u2-l1",
+                lessonName: "الوحدة 2 • الدرس 1: مبادئ تصميم واجهات المواقع UX/UI",
+                type: "mcq",
+                question: "ما المقصود بمبدأ 'التخطيط' (Layout) في تصميم واجهة المستخدم (UI)؟",
+                options: [
+                    "تنظيم العناصر والأقسام داخل الصفحة بشكل منطقي ومتوازن يبعد عن التكدس والازدحام",
+                    "كتابة النصوص بلغة أجنبية فقط",
+                    "تشفير الصور الموجودة بالموقع",
+                    "حذف الشعار من أعلى الصفحة"
+                ],
+                correct: 0,
+                explanation: "التخطيط الجيد يوزع العناصر بمسافات مريحة وأقسام واضحة تمنع شعور المستخدم بالازدحام أو الصداع."
+            },
+            {
+                id: 59,
+                unit: "u2",
+                lesson: "u2-l1",
+                lessonName: "الوحدة 2 • الدرس 1: مبادئ تصميم واجهات المواقع UX/UI",
+                type: "mcq",
+                question: "تخيل أن أزرار أحد التطبيقات صغيرة جداً بحيث يصعب الضغط عليها بالإصبع، فهذا يشير إلى مشكلة في:",
+                options: [
+                    "تصميم واجهة المستخدم (UI)",
+                    "سرعة المعالج",
+                    "مساحة القرص الصلب",
+                    "شبكة الواي فاي"
+                ],
+                correct: 0,
+                explanation: "حجم الأزرار ووضوحها وتناسق أبعادها جزء أساسي من تصميم واجهة المستخدم (UI)."
+            },
+            {
+                id: 60,
+                unit: "u2",
+                lesson: "u2-l1",
+                lessonName: "الوحدة 2 • الدرس 1: مبادئ تصميم واجهات المواقع UX/UI",
+                type: "tf",
+                question: "الجاذبية البصرية لواجهة المستخدم (UI) تترك انطباعاً أولياً جيداً لدى الزائر وتشجعه على استكشاف الموقع.",
+                options: ["صواب", "خطأ"],
+                correct: 0,
+                explanation: "صواب؛ الانطباع الأول يتكون من خلال الشكل البصري المنظم والألوان الجذابة."
+            },
+            {
+                id: 61,
+                unit: "u2",
+                lesson: "u2-l1",
+                lessonName: "الوحدة 2 • الدرس 1: مبادئ تصميم واجهات المواقع UX/UI",
+                type: "tf",
+                question: "استخدام الخطوط المعقدة والمزخرفة بكثرة في النصوص الأساسية يحسن من وضوح القراءة في التطبيقات العملية.",
+                options: ["صواب", "خطأ"],
+                correct: 1,
+                explanation: "خطأ؛ الخطوط المزخرفة تصعّب القراءة وتسبب الإحباط، ويجب استخدام خطوط بسيطة وواضحة."
+            },
+            {
+                id: 62,
+                unit: "u2",
+                lesson: "u2-l1",
+                lessonName: "الوحدة 2 • الدرس 1: مبادئ تصميم واجهات المواقع UX/UI",
+                type: "tf",
+                question: "مبدأ 'الوضوح' (Clarity) يعني تقديم المعلومات والنصوص بطريقة سهلة الفهم ومباشرة دون تعقيد.",
+                options: ["صواب", "خطأ"],
+                correct: 0,
+                explanation: "صواب؛ الوضوح هو ركيزة أساسية لكي يفهم المستخدم محتوى الصفحة ورسالتها بسرعة."
+            },
+            {
+                id: 63,
+                unit: "u2",
+                lesson: "u2-l1",
+                lessonName: "الوحدة 2 • الدرس 1: مبادئ تصميم واجهات المواقع UX/UI",
+                type: "tf",
+                question: "إذا كان الموقع سهل الاستخدام ومريحاً، سيشعر المستخدم بالرضا وسيعود لاستخدامه مرة أخرى.",
+                options: ["صواب", "خطأ"],
+                correct: 0,
+                explanation: "صواب؛ الهدف الأسمى لتصميم UX الجيد هو كسب رضا المستخدم وولائه للموقع أو التطبيق."
+            },
+
+            // ================= الوحدة الثانية - الدرس الثاني (13 سؤالاً) =================
+            {
+                id: 64,
+                unit: "u2",
+                lesson: "u2-l2",
+                lessonName: "الوحدة 2 • الدرس 2: تنسيق صفحات الويب CSS",
+                type: "mcq",
+                question: "ما هو الاختصار الكامل للغة CSS؟",
+                options: [
+                    "Computer Style System",
+                    "Cascading Style Sheets (صفحات الأنماط الانسيابية)",
+                    "Creative Screen Software",
+                    "Central Server Storage"
+                ],
+                correct: 1,
+                explanation: "CSS هي اختصار لـ Cascading Style Sheets وتُستخدم لتنسيق مظهر صفحات الويب."
+            },
+            {
+                id: 65,
+                unit: "u2",
+                lesson: "u2-l2",
+                lessonName: "الوحدة 2 • الدرس 2: تنسيق صفحات الويب CSS",
+                type: "mcq",
+                question: "ما هي الجهة التي أنشأت لغة CSS لحل مشكلة صعوبة وتكرار التنسيق داخل وسوم HTML؟",
+                options: [
+                    "اتحاد شبكة الويب العالمية (W3C)",
+                    "شركة تصنيع المعالجات",
+                    "مصلحة الضرائب",
+                    "منظمة الأرصاد الجوية"
+                ],
+                correct: 0,
+                explanation: "أنشأ اتحاد شبكة الويب العالمية (W3C) لغة CSS لفصل التنسيق عن هيكل ومحتوى HTML."
+            },
+            {
+                id: 66,
+                unit: "u2",
+                lesson: "u2-l2",
+                lessonName: "الوحدة 2 • الدرس 2: تنسيق صفحات الويب CSS",
+                type: "mcq",
+                question: "ما هي الصيغة العامة الصحيحة للبنية الأساسية لكود CSS؟",
+                options: [
+                    "Value {Selector: Property};",
+                    "Selector {Property: Value;}",
+                    "Property (Selector = Value)",
+                    "<Selector Property='Value'>"
+                ],
+                correct: 1,
+                explanation: "تتكون قاعدة CSS من المحدد (Selector) متبوعاً بأقواس معقوفة تحتوي على الخاصية (Property) والقيمة (Value)."
+            },
+            {
+                id: 67,
+                unit: "u2",
+                lesson: "u2-l2",
+                lessonName: "الوحدة 2 • الدرس 2: تنسيق صفحات الويب CSS",
+                type: "mcq",
+                question: "في كود CSS التالي: h1 {color: brown; font-size: 24px;} ، ماذا يمثل الجزء 'h1'؟",
+                options: [
+                    "القيمة (Value)",
+                    "الخاصية (Property)",
+                    "المحدد (Selector)",
+                    "رابط الملف الخارجي"
+                ],
+                correct: 2,
+                explanation: "h1 هو المحدد (Selector) الذي يشير إلى عنصر HTML المراد تطبيق التنسيق عليه."
+            },
+            {
+                id: 68,
+                unit: "u2",
+                lesson: "u2-l2",
+                lessonName: "الوحدة 2 • الدرس 2: تنسيق صفحات الويب CSS",
+                type: "mcq",
+                question: "أي من طرق إدراج CSS التالية يُفضل استخدامها في مواقع الويب الكبيرة لتوحيد تصميم وتنسيق جميع صفحاتها في ملف واحد؟",
+                options: [
+                    "التنسيقات المضمنة (Inline CSS)",
+                    "التنسيقات الداخلية (Internal CSS)",
+                    "التنسيقات الخارجية (External CSS)",
+                    "وسم <font> القديم"
+                ],
+                correct: 2,
+                explanation: "التنسيقات الخارجية (External CSS) تتيح التحكم في مظهر عشرات الصفحات من خلال ملف .css واحد فقط."
+            },
+            {
+                id: 69,
+                unit: "u2",
+                lesson: "u2-l2",
+                lessonName: "الوحدة 2 • الدرس 2: تنسيق صفحات الويب CSS",
+                type: "mcq",
+                question: "ما هو الامتداد الصحيح لحفظ ملف التنسيقات الخارجي؟",
+                options: [
+                    ".html",
+                    ".css",
+                    ".exe",
+                    ".jpg"
+                ],
+                correct: 1,
+                explanation: "يُحفظ ملف التنسيقات الخارجي بامتداد .css مثل style.css."
+            },
+            {
+                id: 70,
+                unit: "u2",
+                lesson: "u2-l2",
+                lessonName: "الوحدة 2 • الدرس 2: تنسيق صفحات الويب CSS",
+                type: "mcq",
+                question: "أي وسم HTML يُستخدم لربط ملف CSS الخارجي بصفحة الويب، وأين يُكتب؟",
+                options: [
+                    "وسم <link> ويُكتب داخل منطقة <head>",
+                    "وسم <img> ويُكتب داخل منطقة <body>",
+                    "وسم <footer> ويُكتب في نهاية الصفحة",
+                    "وسم <title> ويُكتب خارج <html>"
+                ],
+                correct: 0,
+                explanation: "يُستخدم الوسم <link> داخل منطقة الرأس <head> لربط ملف التنسيق الخارجي بالصفحة."
+            },
+            {
+                id: 71,
+                unit: "u2",
+                lesson: "u2-l2",
+                lessonName: "الوحدة 2 • الدرس 2: تنسيق صفحات الويب CSS",
+                type: "mcq",
+                question: "في الوسم <link href=\"mystyle.css\" rel=\"stylesheet\"> ، ما وظيفة الخاصية 'href'؟",
+                options: [
+                    "تحديد لون خلفية الصفحة",
+                    "تحديد اسم ملف CSS ومساره",
+                    "تحديد حجم خط العناوين",
+                    "إغلاق صفحة الويب"
+                ],
+                correct: 1,
+                explanation: "الخاصية href تحدد اسم ومسار ملف التنسيق الخارجي المراد استدعاؤه."
+            },
+            {
+                id: 72,
+                unit: "u2",
+                lesson: "u2-l2",
+                lessonName: "الوحدة 2 • الدرس 2: تنسيق صفحات الويب CSS",
+                type: "mcq",
+                question: "كيف تساهم لغة CSS في 'سرعة تحميل' صفحات الموقع الإلكتروني؟",
+                options: [
+                    "لأن المتصفح يحمّل ملف CSS الخارجي مرة واحدة فقط ويخزنه لديه لاستخدامه مع باقي الصفحات",
+                    "لأنها تحذف جميع الصور من الموقع",
+                    "لأنها تقلل سرعة الإنترنت",
+                    "لأنها تمنع فتح أكثر من صفحة"
+                ],
+                correct: 0,
+                explanation: "يقوم المتصفح بتخزين ملف CSS مؤقتاً (Cache) بعد أول تحميل فلا يضطر لإعادة تحميله في كل صفحة."
+            },
+            {
+                id: 73,
+                unit: "u2",
+                lesson: "u2-l2",
+                lessonName: "الوحدة 2 • الدرس 2: تنسيق صفحات الويب CSS",
+                type: "tf",
+                question: "يمكن للملف الخارجي CSS أن يحتوي على وسوم لغة HTML مثل <body> و <head> بداخله.",
+                options: ["صواب", "خطأ"],
+                correct: 1,
+                explanation: "خطأ؛ ملف CSS الخارجي يجب أن يحتوي على قواعد وأكواد CSS فقط ولا ينبغي أن يضم أي وسوم HTML."
+            },
+            {
+                id: 74,
+                unit: "u2",
+                lesson: "u2-l2",
+                lessonName: "الوحدة 2 • الدرس 2: تنسيق صفحات الويب CSS",
+                type: "tf",
+                question: "تُستخدم الخاصية rel=\"stylesheet\" داخل وسم <link> لإخبار المتصفح أن الملف المرتبط هو ملف تنسيق CSS.",
+                options: ["صواب", "خطأ"],
+                correct: 0,
+                explanation: "صواب؛ الخاصية rel تحدد نوع العلاقة بين ملف HTML والملف الخارجي بأنها ملف أنماط (stylesheet)."
+            },
+            {
+                id: 75,
+                unit: "u2",
+                lesson: "u2-l2",
+                lessonName: "الوحدة 2 • الدرس 2: تنسيق صفحات الويب CSS",
+                type: "tf",
+                question: "من فوائد لغة CSS إمكانية بناء صفحات متجاوبة (Responsive) تتناسب مع مختلف أحجام الشاشات كالكمبيوتر والموبايل والتابلت.",
+                options: ["صواب", "خطأ"],
+                correct: 0,
+                explanation: "صواب؛ تتيح CSS التحكم في أبعاد وتخطيط العناصر لتظهر بشكل مثالي على جميع الأجهزة."
+            },
+            {
+                id: 76,
+                unit: "u2",
+                lesson: "u2-l2",
+                lessonName: "الوحدة 2 • الدرس 2: تنسيق صفحات الويب CSS",
+                type: "tf",
+                question: "تُستخدم التنسيقات المضمنة (Inline CSS) لتنسيق جميع صفحات الموقع دفعة واحدة من ملف خارجي.",
+                options: ["صواب", "خطأ"],
+                correct: 1,
+                explanation: "خطأ؛ Inline CSS تطبق التنسيق مباشرة على عنصر واحد فقط داخل الصفحة، أما توحيد الموقع فيتم عبر External CSS."
+            },
+
+            // ================= الوحدة الثانية - الدرس الثالث (12 سؤالاً) =================
+            {
+                id: 77,
+                unit: "u2",
+                lesson: "u2-l3",
+                lessonName: "الوحدة 2 • الدرس 3: مشروعي الرقمي لمدرستي",
+                type: "mcq",
+                question: "في مشروع تصميم موقع المدرسة، ما اسم الملف الذي يخزن كود CSS المستخدم لتنسيق صفحتي المدرسة والطالب معاً؟",
+                options: [
+                    "school.htm",
+                    "student.htm",
+                    "style.css",
+                    "project.txt"
+                ],
+                correct: 2,
+                explanation: "ملف style.css هو ملف التنسيقات الخارجي الموحد الذي تم ربطه بكل من school.htm و student.htm."
+            },
+            {
+                id: 78,
+                unit: "u2",
+                lesson: "u2-l3",
+                lessonName: "الوحدة 2 • الدرس 3: مشروعي الرقمي لمدرستي",
+                type: "mcq",
+                question: "ما وظيفة الوسم <div class=\"container\"> في كود HTML الخاص بمشروع المدرسة؟",
+                options: [
+                    "إدراج صورة خلفية للمتصفح",
+                    "يُستخدم كحاوية لتجميع وتنظيم محتوى الصفحة وتطبيق تنسيقات الفئة container عليها من ملف CSS",
+                    "إغلاق المتصفح تلقائياً",
+                    "تشغيل ملف صوتي"
+                ],
+                correct: 1,
+                explanation: "عنصر <div> يعمل كحاوية (Container) تجمع أقسام الصفحة لتنسيقها وتوسيطها بسهولة."
+            },
+            {
+                id: 79,
+                unit: "u2",
+                lesson: "u2-l3",
+                lessonName: "الوحدة 2 • الدرس 3: مشروعي الرقمي لمدرستي",
+                type: "mcq",
+                question: "أي من وسوم HTML التالية يُستخدم لتحديد الجزء العلوي من الصفحة أو الحاوية ويحتوي عادةً على العنوان الرئيسي؟",
+                options: [
+                    "<footer>",
+                    "<header>",
+                    "<br>",
+                    "<link>"
+                ],
+                correct: 1,
+                explanation: "الوسم الدلالي <header> يمثل ترويسة الصفحة أو الجزء العلوي الذي يضم العنوان الرئيسي."
+            },
+            {
+                id: 80,
+                unit: "u2",
+                lesson: "u2-l3",
+                lessonName: "الوحدة 2 • الدرس 3: مشروعي الرقمي لمدرستي",
+                type: "mcq",
+                question: "ما وظيفة الوسم <footer> في صفحة الويب؟",
+                options: [
+                    "تحديد العنوان الرئيسي أعلى الصفحة",
+                    "تمثيل الجزء السفلي (التذييل) من الصفحة أو الحاوية ويحتوي غالباً على حقوق النشر أو معلومات الاتصال",
+                    "إدراج صورة الطالب",
+                    "ربط ملف CSS بالصفحة"
+                ],
+                correct: 1,
+                explanation: "الوسم <footer> يُستخدم لتحديد ذيل الصفحة الذي يضم حقوق الملكية (مثل © 2025) أو بيانات التواصل."
+            },
+            {
+                id: 81,
+                unit: "u2",
+                lesson: "u2-l3",
+                lessonName: "الوحدة 2 • الدرس 3: مشروعي الرقمي لمدرستي",
+                type: "mcq",
+                question: "ما هو الرمز الخاص في لغة HTML الذي يُستخدم لعرض علامة حقوق النشر (©)؟",
+                options: [
+                    "&copy;",
+                    "&nbsp;",
+                    "&star;",
+                    "&school;"
+                ],
+                correct: 0,
+                explanation: "يُكتب الكود &copy; في HTML ليظهر للمستخدم في المتصفح على شكل رمز حقوق النشر ©."
+            },
+            {
+                id: 82,
+                unit: "u2",
+                lesson: "u2-l3",
+                lessonName: "الوحدة 2 • الدرس 3: مشروعي الرقمي لمدرستي",
+                type: "mcq",
+                question: "في كود CSS الخاص بالمشروع، ما وظيفة الخاصيتين (width: 80%; margin: auto;) داخل الفئة (.container)؟",
+                options: [
+                    "جعل عرض الحاوية 80% من عرض الصفحة وتوسيطها أفقياً في منتصف الشاشة",
+                    "جعل لون خلفية الحاوية أسود",
+                    "تصغير حجم الخط إلى 80 بكسل",
+                    "محاذاة النص إلى أقصى اليسار"
+                ],
+                correct: 0,
+                explanation: "width: 80% تحدد العرض بنسبة 80%، و margin: auto توزع الهوامش اليمنى واليسرى بالتساوي لتوسيط الحاوية."
+            },
+            {
+                id: 83,
+                unit: "u2",
+                lesson: "u2-l3",
+                lessonName: "الوحدة 2 • الدرس 3: مشروعي الرقمي لمدرستي",
+                type: "mcq",
+                question: "ما وظيفة الخاصية (padding: 15px;) عند تطبيقها على عنصر <section> في ملف style.css؟",
+                options: [
+                    "إضافة فراغ داخلي (هامش داخلي) بين محتوى القسم وحدوده بمقدار 15 بكسل",
+                    "تغيير لون الخط إلى الأزرق",
+                    "حذف الحدود السفلية للعنوان",
+                    "تكرار الصورة 15 مرة"
+                ],
+                correct: 0,
+                explanation: "خاصية padding تضيف مسافة داخلية تفصل محتوى العنصر عن حوافه وحدوده الخارجية."
+            },
+            {
+                id: 84,
+                unit: "u2",
+                lesson: "u2-l3",
+                lessonName: "الوحدة 2 • الدرس 3: مشروعي الرقمي لمدرستي",
+                type: "mcq",
+                question: "ما تأثير الكود التالي في CSS: h2 { border-bottom: 5px solid blue; }؟",
+                options: [
+                    "رسم خط سفلي متصل أسفل العناوين الفرعية h2 بسمك 5 بكسل ولون أزرق",
+                    "تلوين خلفية الصفحة بالكامل باللون الأزرق",
+                    "إخفاء جميع العناوين الفرعية",
+                    "جعل الخط مائلاً"
+                ],
+                correct: 0,
+                explanation: "border-bottom تضيف حداً أو خطاً أسفل العنصر بالسمك والنمط واللون المحدد (5px solid blue)."
+            },
+            {
+                id: 85,
+                unit: "u2",
+                lesson: "u2-l3",
+                lessonName: "الوحدة 2 • الدرس 3: مشروعي الرقمي لمدرستي",
+                type: "tf",
+                question: "يُستخدم الوسم <section> لتقسيم محتوى الحاوية إلى أقسام موضوعية منظمة مثل (معلومات أساسية) و(أنشطة المدرسة).",
+                options: ["صواب", "خطأ"],
+                correct: 0,
+                explanation: "صواب؛ الوسم <section> ينظم المحتوى المترابط داخل أقسام واضحة في الصفحة."
+            },
+            {
+                id: 86,
+                unit: "u2",
+                lesson: "u2-l3",
+                lessonName: "الوحدة 2 • الدرس 3: مشروعي الرقمي لمدرستي",
+                type: "tf",
+                question: "تُستخدم خاصية font-weight: bold; في لغة CSS لجعل خط الكتابة يظهر بنمط عريض (سميك).",
+                options: ["صواب", "خطأ"],
+                correct: 0,
+                explanation: "صواب؛ الخاصية font-weight تتحكم في سُمك الخط، والقيمة bold تجعله عريضاً."
+            },
+            {
+                id: 87,
+                unit: "u2",
+                lesson: "u2-l3",
+                lessonName: "الوحدة 2 • الدرس 3: مشروعي الرقمي لمدرستي",
+                type: "tf",
+                question: "يُكتب الوسم <title> داخل منطقة <body> لكي يظهر كعنوان كبير في وسط صفحة الويب.",
+                options: ["صواب", "خطأ"],
+                correct: 1,
+                explanation: "خطأ؛ يُكتب <title> داخل <head> ويظهر في شريط تبويب المتصفح، أما العنوان الكبير داخل الصفحة فيُكتب بوسم <h1>."
+            },
+            {
+                id: 88,
+                unit: "u2",
+                lesson: "u2-l3",
+                lessonName: "الوحدة 2 • الدرس 3: مشروعي الرقمي لمدرستي",
+                type: "tf",
+                question: "تُستخدم الخاصية text-align: center; في عنصر body لتوسيط النصوص في منتصف الصفحة.",
+                options: ["صواب", "خطأ"],
+                correct: 0,
+                explanation: "صواب؛ text-align تحدد محاذاة النص، والقيمة center تجعله في المنتصف."
+            },
+
+            // ================= الوحدة الثانية - الدرس الرابع (12 سؤالاً) =================
+            {
+                id: 89,
+                unit: "u2",
+                lesson: "u2-l4",
+                lessonName: "الوحدة 2 • الدرس 4: إنشاء موقعك بالذكاء الاصطناعي",
+                type: "mcq",
+                question: "أي من الأدوات التالية تُعد من منصات الذكاء الاصطناعي التي تساعد في إنشاء مواقع الويب دون الحاجة لكتابة أكواد برمجية؟",
+                options: [
+                    "Wegic.ai و Jimdo Dolphin",
+                    "برنامج الرسام (MS Paint)",
+                    "الآلة الحاسبة (Calculator)",
+                    "برنامج المفكرة (Notepad) فقط"
+                ],
+                correct: 0,
+                explanation: "أدوات مثل Wegic.ai و Jimdo Dolphin تستخدم الذكاء الاصطناعي لتوليد مواقع متكاملة من خلال الأوامر النصية."
+            },
+            {
+                id: 90,
+                unit: "u2",
+                lesson: "u2-l4",
+                lessonName: "الوحدة 2 • الدرس 4: إنشاء موقعك بالذكاء الاصطناعي",
+                type: "mcq",
+                question: "ماذا تُسمى الأوامر النصية التي نكتبها لأداة الذكاء الاصطناعي لوصف الموقع المطلوب إنشاؤه أو تعديله؟",
+                options: [
+                    "الموجه النصي (Prompt)",
+                    "المتصفح (Browser)",
+                    "الفيروس (Virus)",
+                    "الخادم (Server)"
+                ],
+                correct: 0,
+                explanation: "الـ Prompt هو الأمر أو الوصف النصي الذي ندخله لأداة الذكاء الاصطناعي لتفهم طلبنا وتنفذه."
+            },
+            {
+                id: 91,
+                unit: "u2",
+                lesson: "u2-l4",
+                lessonName: "الوحدة 2 • الدرس 4: إنشاء موقعك بالذكاء الاصطناعي",
+                type: "mcq",
+                question: "ما هو العدد الأقصى الموصى به للألوان الأساسية المتناغمة عند تصميم موقعك الإلكتروني حتى لا يبدو مزعجاً للعين؟",
+                options: [
+                    "من 2 إلى 3 ألوان أساسية كحد أقصى",
+                    "10 ألوان مختلفة في كل صفحة",
+                    "لون واحد فقط للنص والخلفية معاً",
+                    "15 لوناً صارخاً"
+                ],
+                correct: 0,
+                explanation: "ينصح الخبراء باختيار 2 إلى 3 ألوان متناغمة فقط للحفاظ على جاذبية الموقع وسهولة قراءته."
+            },
+            {
+                id: 92,
+                unit: "u2",
+                lesson: "u2-l4",
+                lessonName: "الوحدة 2 • الدرس 4: إنشاء موقعك بالذكاء الاصطناعي",
+                type: "mcq",
+                question: "أي صفحة أساسية في الموقع تُستخدم لتقديم نبذة تعريفية عنك أو عن فكرة مشروعك أو ناديك المدرسي؟",
+                options: [
+                    "صفحة من نحن (About Us)",
+                    "صفحة معرض الصور (Gallery)",
+                    "صفحة تسجيل الخروج",
+                    "صفحة الأخطاء"
+                ],
+                correct: 0,
+                explanation: "صفحة (من نحن) مخصصة للتعريف بصاحب الموقع أو الفريق وأهداف المشروع."
+            },
+            {
+                id: 93,
+                unit: "u2",
+                lesson: "u2-l4",
+                lessonName: "الوحدة 2 • الدرس 4: إنشاء موقعك بالذكاء الاصطناعي",
+                type: "mcq",
+                question: "نوع من معارض الصور في المواقع الإلكترونية يتيح للزائر النقر على الصورة المصغرة لتُفتح وتُعرض بحجم كبير:",
+                options: [
+                    "معرض مع تأثير التكبير (Lightbox Gallery)",
+                    "معرض النصوص فقط",
+                    "جدول البيانات",
+                    "نموذج الاتصال"
+                ],
+                correct: 0,
+                explanation: "Lightbox Gallery يفتح الصورة في نافذة مكبرة وواضحة عند النقر عليها."
+            },
+            {
+                id: 94,
+                unit: "u2",
+                lesson: "u2-l4",
+                lessonName: "الوحدة 2 • الدرس 4: إنشاء موقعك بالذكاء الاصطناعي",
+                type: "mcq",
+                question: "ما هو نوع معرض الصور الذي يعرض صوراً بأحجام مختلفة مرتبة بشكل متداخل وجذاب؟",
+                options: [
+                    "المعرض المقلوب / المتداخل (Masonry Gallery)",
+                    "المعرض الشبكي المتساوي (Grid Gallery)",
+                    "القائمة المنسدلة",
+                    "شريط العنوان"
+                ],
+                correct: 0,
+                explanation: "Masonry Gallery يرتب الصور ذات الأبعاد المختلفة بشكل متداخل يشبه جدار البناء الفني."
+            },
+            {
+                id: 95,
+                unit: "u2",
+                lesson: "u2-l4",
+                lessonName: "الوحدة 2 • الدرس 4: إنشاء موقعك بالذكاء الاصطناعي",
+                type: "mcq",
+                question: "للحفاظ على الخصوصية والأمان عند نشر موقعك الإلكتروني للجمهور، ماذا يجب أن تفعل؟",
+                options: [
+                    "عدم نشر معلوماتك الشخصية الحساسة كعنوان المنزل أو رقم الهاتف الشخصي واستخدام نموذج اتصال (Contact Form) بدلاً من ذلك",
+                    "نشر كلمة مرور حسابك في الصفحة الرئيسية",
+                    "نشر صور وبيانات زملائك دون استئذانهم",
+                    "تجاهل استشارة المعلم أو ولي الأمر"
+                ],
+                correct: 0,
+                explanation: "لحماية خصوصيتك، تجنب نشر بياناتك الشخصية علناً واستخدم نموذج تواصل آمن بعد موافقة ولي الأمر والمعلم."
+            },
+            {
+                id: 96,
+                unit: "u2",
+                lesson: "u2-l4",
+                lessonName: "الوحدة 2 • الدرس 4: إنشاء موقعك بالذكاء الاصطناعي",
+                type: "mcq",
+                question: "لماذا من المهم أن تكون الأوامر النصية (Prompts) الموجهة لأداة الذكاء الاصطناعي واضحة ومحددة؟",
+                options: [
+                    "لكي يفهم الذكاء الاصطناعي طلبك بدقة وينشئ تصميماً ومحتوى يطابق رؤيتك",
+                    "لزيادة حجم الملفات وتعطيل المتصفح",
+                    "لإلغاء خاصية تعديل الموقع لاحقاً",
+                    "لتقليل عدد الزوار"
+                ],
+                correct: 0,
+                explanation: "كلما كان الأمر النصي (Prompt) واضحاً ومفصلاً، كانت نتيجة التصميم المولّدة أدق وأفضل."
+            },
+            {
+                id: 97,
+                unit: "u2",
+                lesson: "u2-l4",
+                lessonName: "الوحدة 2 • الدرس 4: إنشاء موقعك بالذكاء الاصطناعي",
+                type: "tf",
+                question: "يتطلب إنشاء موقع إلكتروني باستخدام أدوات الذكاء الاصطناعي مثل Wegic.ai أن تكون مبرمجاً محترفاً وتكتب جميع الأكواد يدوياً.",
+                options: ["صواب", "خطأ"],
+                correct: 1,
+                explanation: "خطأ؛ أدوات الذكاء الاصطناعي تمكّن أي طالب من بناء موقع احترافي في دقائق عبر الأوامر النصية دون كتابة كود."
+            },
+            {
+                id: 98,
+                unit: "u2",
+                lesson: "u2-l4",
+                lessonName: "الوحدة 2 • الدرس 4: إنشاء موقعك بالذكاء الاصطناعي",
+                type: "tf",
+                question: "بعد أن يقوم الذكاء الاصطناعي بإنشاء الهيكل الأساسي للموقع، يمكنك تعديل النصوص والألوان واستبدال الصور الافتراضية بصورك الخاصة.",
+                options: ["صواب", "خطأ"],
+                correct: 0,
+                explanation: "صواب؛ يتيح لك المحرر الذكي تخصيص كل نص ولون وصورة لإضفاء لمستك الشخصية."
+            },
+            {
+                id: 99,
+                unit: "u2",
+                lesson: "u2-l4",
+                lessonName: "الوحدة 2 • الدرس 4: إنشاء موقعك بالذكاء الاصطناعي",
+                type: "tf",
+                question: "يجب التأكد من توافق الموقع الإلكتروني مع الهواتف الذكية لأن معظم الزوار يتصفحون الإنترنت عبر هواتفهم.",
+                options: ["صواب", "خطأ"],
+                correct: 0,
+                explanation: "صواب؛ التوافق مع الهواتف (Mobile Responsiveness) شرط أساسي لنجاح أي موقع حديث."
+            },
+            {
+                id: 100,
+                unit: "u2",
+                lesson: "u2-l4",
+                lessonName: "الوحدة 2 • الدرس 4: إنشاء موقعك بالذكاء الاصطناعي",
+                type: "tf",
+                question: "الموقع الإلكتروني الناجح لا يحتاج إلى تحديث مستمر بعد نشره على الإنترنت.",
+                options: ["صواب", "خطأ"],
+                correct: 1,
+                explanation: "خطأ؛ الموقع الإلكتروني مثل الحديقة يحتاج إلى تحديث مستمر للمحتوى لإبقائه حيوياً ومفيداً للزوار."
+            }
+        ];
+
+        // متغيرات حالة التطبيق
+        let activeQuestions = [];
+        let currentQuestionIndex = 0;
+        let userAnswers = {}; // { questionId: selectedOptionIndex }
+        let examMode = "instant"; // "instant" | "final"
+        let timerInterval = null;
+        let secondsElapsed = 0;
+        let studentName = "";
+
+        // عناصر الواجهة
+        const welcomeScreen = document.getElementById("welcome-screen");
+        const examScreen = document.getElementById("exam-screen");
+        const resultScreen = document.getElementById("result-screen");
+
+        /**
+         * بدء الاختبار بناءً على اختيارات الطالب
+         */
+        function startExam() {
+            const nameInput = document.getElementById("student-name").value.trim();
+            studentName = nameInput || "طالب متفوق بالصف الثاني الإعدادي";
+
+            const selectedTopic = document.getElementById("topic-filter").value;
+            examMode = document.querySelector('input[name="exam-mode"]:checked').value;
+
+            // تصفية الأسئلة حسب النطاق المختار
+            if (selectedTopic === "all") {
+                activeQuestions = [...allQuestions];
+            } else if (selectedTopic === "u1" || selectedTopic === "u2") {
+                activeQuestions = allQuestions.filter(q => q.unit === selectedTopic);
+            } else {
+                activeQuestions = allQuestions.filter(q => q.lesson === selectedTopic);
+            }
+
+            // إعادة تهيئة المتغيرات
+            currentQuestionIndex = 0;
+            userAnswers = {};
+            secondsElapsed = 0;
+
+            // تحديث شارات الواجهة
+            document.getElementById("total-q-num").textContent = activeQuestions.length;
+            const modeBadge = document.getElementById("mode-badge");
+            const liveScoreBox = document.getElementById("live-score-box");
+
+            if (examMode === "instant") {
+                modeBadge.textContent = "وضع التدريب الفوري";
+                modeBadge.className = "px-3 py-1 rounded-xl text-xs font-extrabold bg-brand-100 text-brand-800";
+                liveScoreBox.classList.remove("hidden");
+            } else {
+                modeBadge.textContent = "وضع الامتحان النهائي";
+                modeBadge.className = "px-3 py-1 rounded-xl text-xs font-extrabold bg-rose-100 text-rose-800";
+                liveScoreBox.classList.add("hidden");
+            }
+
+            // التبديل إلى شاشة الاختبار
+            welcomeScreen.classList.add("hidden");
+            resultScreen.classList.add("hidden");
+            examScreen.classList.remove("hidden");
+
+            // بناء خريطة الأسئلة وتشغيل المؤقت وعرض السؤال الأول
+            buildQuestionGrid();
+            startTimer();
+            renderQuestion();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        /**
+         * تشغيل عداد الوقت
+         */
+        function startTimer() {
+            clearInterval(timerInterval);
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                secondsElapsed++;
+                updateTimerDisplay();
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = String(Math.floor(secondsElapsed / 60)).padStart(2, "0");
+            const secs = String(secondsElapsed % 60).padStart(2, "0");
+            document.getElementById("timer-display").textContent = `${mins}:${secs}`;
+        }
+
+        /**
+         * عرض السؤال الحالي وخياراته
+         */
+        function renderQuestion() {
+            const q = activeQuestions[currentQuestionIndex];
+            const total = activeQuestions.length;
+            const userChoice = userAnswers[q.id];
+            const isAnswered = userChoice !== undefined;
+
+            // تحديث الأرقام وشريط التقدم
+            document.getElementById("current-q-num").textContent = currentQuestionIndex + 1;
+            const progressPercent = ((currentQuestionIndex + 1) / total) * 100;
+            document.getElementById("progress-bar").style.width = `${progressPercent}%`;
+
+            // تحديث الشارات والنص
+            document.getElementById("question-lesson-badge").innerHTML = `<i class="fa-solid fa-book-open"></i><span>${q.lessonName}</span>`;
+            document.getElementById("question-type-badge").textContent = q.type === "mcq" ? "اختيار من متعدد" : "صواب أم خطأ";
+            document.getElementById("question-text").textContent = `${currentQuestionIndex + 1}. ${q.question}`;
+
+            // بناء الخيارات
+            const optionsContainer = document.getElementById("options-container");
+            optionsContainer.innerHTML = "";
+
+            const letters = ["أ", "ب", "ج", "د"];
+
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                let baseClasses = "option-card w-full text-right p-4 rounded-2xl border-2 flex items-center gap-3.5 font-bold text-sm sm:text-base cursor-pointer ";
+                let badgeClasses = "w-8 h-8 rounded-xl flex items-center justify-center text-sm font-extrabold shrink-0 ";
+
+                if (examMode === "instant" && isAnswered) {
+                    // في وضع التدريب الفوري بعد الإجابة: قفل الخيارات وإظهار الصح والخطأ
+                    baseClasses += "disabled-option cursor-default ";
+                    if (idx === q.correct) {
+                        baseClasses += "border-emerald-500 bg-emerald-50 text-emerald-900";
+                        badgeClasses += "bg-emerald-500 text-white";
+                    } else if (idx === userChoice) {
+                        baseClasses += "border-rose-500 bg-rose-50 text-rose-900";
+                        badgeClasses += "bg-rose-500 text-white";
+                    } else {
+                        baseClasses += "border-slate-200 bg-slate-50/60 text-slate-400";
+                        badgeClasses += "bg-slate-200 text-slate-500";
+                    }
+                } else {
+                    // في وضع الامتحان النهائي أو قبل الإجابة
+                    if (userChoice === idx) {
+                        baseClasses += "border-brand-600 bg-brand-50 text-brand-900 shadow-sm";
+                        badgeClasses += "bg-brand-600 text-white";
+                    } else {
+                        baseClasses += "border-slate-200 bg-white hover:border-brand-400 hover:bg-sky-50/40 text-slate-800";
+                        badgeClasses += "bg-slate-100 text-slate-600";
+                    }
+                }
+
+                btn.className = baseClasses;
+                const labelChar = q.type === "mcq" ? letters[idx] : (idx === 0 ? "✓" : "✗");
+
+                btn.innerHTML = `
+                    <span class="${badgeClasses}">${labelChar}</span>
+                    <span class="flex-grow leading-snug">${optText}</span>
+                    ${(examMode === "instant" && isAnswered && idx === q.correct) ? '<i class="fa-solid fa-circle-check text-emerald-600 text-xl"></i>' : ''}
+                    ${(examMode === "instant" && isAnswered && idx === userChoice && idx !== q.correct) ? '<i class="fa-solid fa-circle-xmark text-rose-600 text-xl"></i>' : ''}
+                `;
+
+                if (!(examMode === "instant" && isAnswered)) {
+                    btn.onclick = () => selectOption(idx);
+                }
+
+                optionsContainer.appendChild(btn);
+            });
+
+            // إظهار أو إخفاء صندوق التغذية الراجعة
+            const feedbackBox = document.getElementById("feedback-box");
+            if (examMode === "instant" && isAnswered) {
+                const isCorrect = userChoice === q.correct;
+                feedbackBox.classList.remove("hidden", "border-emerald-300", "bg-emerald-50/80", "border-rose-300", "bg-rose-50/80");
+                if (isCorrect) {
+                    feedbackBox.classList.add("border-emerald-300", "bg-emerald-50/80");
+                    document.getElementById("feedback-icon").innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600"></i>';
+                    document.getElementById("feedback-title").textContent = "أحسنت! إجابة صحيحة";
+                    document.getElementById("feedback-title").className = "font-extrabold text-base mb-1 text-emerald-800";
+                } else {
+                    feedbackBox.classList.add("border-rose-300", "bg-rose-50/80");
+                    document.getElementById("feedback-icon").innerHTML = '<i class="fa-solid fa-circle-xmark text-rose-600"></i>';
+                    document.getElementById("feedback-title").textContent = "إجابة غير صحيحة — لاحظ التوضيح:";
+                    document.getElementById("feedback-title").className = "font-extrabold text-base mb-1 text-rose-800";
+                }
+                document.getElementById("feedback-explanation").textContent = q.explanation;
+            } else {
+                feedbackBox.classList.add("hidden");
+            }
+
+            // تحديث أزرار السابق والتالي
+            document.getElementById("prev-btn").disabled = currentQuestionIndex === 0;
+            const nextBtn = document.getElementById("next-btn");
+            if (currentQuestionIndex === total - 1) {
+                nextBtn.innerHTML = '<span>إنهاء الاختبار</span><i class="fa-solid fa-check"></i>';
+                nextBtn.onclick = confirmFinishExam;
+            } else {
+                nextBtn.innerHTML = '<span>التالي</span><i class="fa-solid fa-chevron-left"></i>';
+                nextBtn.onclick = nextQuestion;
+            }
+
+            updateNavigatorState();
+        }
+
+        /**
+         * تسجيل اختيار الطالب
+         */
+        function selectOption(optionIndex) {
+            const q = activeQuestions[currentQuestionIndex];
+            userAnswers[q.id] = optionIndex;
+
+            // تحديث عداد الإجابات الصحيحة في وضع التدريب
+            if (examMode === "instant") {
+                let correctCount = 0;
+                activeQuestions.forEach(item => {
+                    if (userAnswers[item.id] === item.correct) correctCount++;
+                });
+                document.getElementById("live-correct").textContent = correctCount;
+            }
+
+            renderQuestion();
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < activeQuestions.length - 1) {
+                currentQuestionIndex++;
+                renderQuestion();
+            }
+        }
+
+        function jumpToQuestion(index) {
+            currentQuestionIndex = index;
+            renderQuestion();
+            document.getElementById("mobile-nav-modal").classList.add("hidden");
+        }
+
+        /**
+         * بناء وتحديث خريطة التنقل السريعة للأسئلة
+         */
+        function buildQuestionGrid() {
+            const desktopGrid = document.getElementById("question-grid");
+            const mobileGrid = document.getElementById("mobile-question-grid");
+            desktopGrid.innerHTML = "";
+            mobileGrid.innerHTML = "";
+
+            activeQuestions.forEach((q, idx) => {
+                const createBtn = () => {
+                    const b = document.createElement("button");
+                    b.type = "button";
+                    b.textContent = idx + 1;
+                    b.dataset.idx = idx;
+                    b.onclick = () => jumpToQuestion(idx);
+                    return b;
+                };
+                desktopGrid.appendChild(createBtn());
+                mobileGrid.appendChild(createBtn());
+            });
+
+            updateNavigatorState();
+        }
+
+        function updateNavigatorState() {
+            const answeredCount = Object.keys(userAnswers).length;
+            document.getElementById("answered-counter").textContent = `${answeredCount} / ${activeQuestions.length} مجاب`;
+
+            const grids = [document.getElementById("question-grid"), document.getElementById("mobile-question-grid")];
+            grids.forEach(grid => {
+                Array.from(grid.children).forEach((btn, idx) => {
+                    const q = activeQuestions[idx];
+                    const ans = userAnswers[q.id];
+                    let cls = "h-9 rounded-xl text-xs font-extrabold transition flex items-center justify-center cursor-pointer border ";
+
+                    if (idx === currentQuestionIndex) {
+                        cls += "bg-brand-600 text-white border-brand-700 ring-2 ring-brand-300 scale-105";
+                    } else if (ans !== undefined) {
+                        if (examMode === "instant") {
+                            if (ans === q.correct) {
+                                cls += "bg-emerald-500 text-white border-emerald-600";
+                            } else {
+                                cls += "bg-rose-500 text-white border-rose-600";
+                            }
+                        } else {
+                            cls += "bg-sky-100 text-brand-800 border-sky-300";
+                        }
+                    } else {
+                        cls += "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100";
+                    }
+                    btn.className = cls;
+                });
+            });
+        }
+
+        function toggleNavigatorModal() {
+            const modal = document.getElementById("mobile-nav-modal");
+            modal.classList.toggle("hidden");
+        }
+
+        /**
+         * تأكيد إنهاء الاختبار
+         */
+        function confirmFinishExam() {
+            const answeredCount = Object.keys(userAnswers).length;
+            const unanswered = activeQuestions.length - answeredCount;
+            const msgEl = document.getElementById("confirm-modal-text");
+
+            if (unanswered > 0) {
+                msgEl.innerHTML = `لقد أجبت على <strong class="text-brand-700">${answeredCount}</strong> سؤالاً من أصل <strong>${activeQuestions.length}</strong>، ويتبقى لديك <strong class="text-rose-600">${unanswered}</strong> سؤالاً لم تُجب عنها بعد.`;
+            } else {
+                msgEl.innerHTML = `رائع! لقد أجبت على جميع الأسئلة (<strong class="text-emerald-600">${activeQuestions.length}</strong> سؤالاً). هل ترغب في تسليم الاختبار وعرض شهادتك؟`;
+            }
+
+            document.getElementById("confirm-modal").classList.remove("hidden");
+        }
+
+        function closeConfirmModal() {
+            document.getElementById("confirm-modal").classList.add("hidden");
+        }
+
+        /**
+         * إنهاء الاختبار وحساب النتيجة وعرض الشهادة
+         */
+        function finishExam() {
+            closeConfirmModal();
+            clearInterval(timerInterval);
+
+            let correctCount = 0;
+            activeQuestions.forEach(q => {
+                if (userAnswers[q.id] === q.correct) {
+                    correctCount++;
+                }
+            });
+
+            const total = activeQuestions.length;
+            const percentage = Math.round((correctCount / total) * 100);
+
+            // تحديد التقدير
+            let gradeText = "";
+            let certMsg = "";
+            if (percentage >= 90) {
+                gradeText = "ممتاز مع مرتبة الشرف 🌟";
+                certMsg = "أداء استثنائي يدل على فهم عميق وإتقان تام لمنهج تكنولوجيا المعلومات والاتصالات. استمر في هذا التفوق المبهر!";
+            } else if (percentage >= 75) {
+                gradeText = "جيد جداً 👏";
+                certMsg = "نتيجة رائعة ومتميزة! لديك إلمام قوي بمعظم مفاهيم المنهج، ويمكنك مراجعة الأخطاء البسيطة للوصول للدرجة النهائية.";
+            } else if (percentage >= 60) {
+                gradeText = "جيد 👍";
+                certMsg = "أداء جيد، ننصحك بمراجعة الدروس التي أخطأت في أسئلتها وإعادة المحاولة لتعزيز مستواك.";
+            } else {
+                gradeText = "يحتاج إلى مراجعة 📚";
+                certMsg = "هذه بداية جيدة للتدريب! راجع الإجابات الصحيحة وشروحاتها في الأسفل ثم أعد الاختبار وستحقق نتيجة أفضل بإذن الله.";
+            }
+
+            // تعبئة بيانات الشهادة
+            document.getElementById("cert-student-name").textContent = studentName;
+            document.getElementById("cert-message").textContent = certMsg;
+            document.getElementById("res-score").textContent = `${correctCount} / ${total}`;
+            document.getElementById("res-percent").textContent = `${percentage}%`;
+            document.getElementById("res-grade").textContent = gradeText;
+            document.getElementById("res-time").textContent = document.getElementById("timer-display").textContent;
+
+            const today = new Date();
+            document.getElementById("cert-date").textContent = today.toLocaleDateString("ar-EG", {
+                year: "numeric",
+                month: "long",
+                day: "numeric"
+            });
+
+            // التحكم في زر مراجعة الأخطاء
+            const wrongQuestions = activeQuestions.filter(q => userAnswers[q.id] !== q.correct);
+            const reviewBtn = document.getElementById("review-wrong-btn");
+            if (wrongQuestions.length === 0) {
+                reviewBtn.classList.add("hidden");
+            } else {
+                reviewBtn.classList.remove("hidden");
+                reviewBtn.innerHTML = `<i class="fa-solid fa-magnifying-glass-minus"></i><span>مراجعة الإجابات الخاطئة (${wrongQuestions.length})</span>`;
+            }
+
+            document.getElementById("wrong-answers-container").classList.add("hidden");
+            examScreen.classList.add("hidden");
+            resultScreen.classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        /**
+         * عرض قائمة مفصلة بالأسئلة الخاطئة أو غير المجابة
+         */
+        function showWrongAnswersReview() {
+            const wrongQuestions = activeQuestions.filter(q => userAnswers[q.id] !== q.correct);
+            const container = document.getElementById("wrong-answers-container");
+            const list = document.getElementById("wrong-list");
+
+            document.getElementById("wrong-count-badge").textContent = `${wrongQuestions.length} سؤال`;
+            list.innerHTML = "";
+
+            wrongQuestions.forEach((q, idx) => {
+                const userAnsIdx = userAnswers[q.id];
+                const userAnsText = userAnsIdx !== undefined ? q.options[userAnsIdx] : "لم يتم اختيار إجابة (متروك)";
+                const correctAnsText = q.options[q.correct];
+
+                const card = document.createElement("div");
+                card.className = "p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5";
+                card.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 text-xs font-bold text-brand-700">
+                        <span>${q.lessonName}</span>
+                        <span class="bg-slate-200 text-slate-700 px-2 py-0.5 rounded-lg">سؤال رقم ${q.id}</span>
+                    </div>
+                    <h4 class="font-extrabold text-slate-900 text-base">${q.question}</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm pt-1">
+                        <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 font-bold">
+                            <i class="fa-solid fa-xmark ml-1"></i> إجابتك: ${userAnsText}
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold">
+                            <i class="fa-solid fa-check ml-1"></i> الإجابة الصحيحة: ${correctAnsText}
+                        </div>
+                    </div>
+                    <div class="text-xs sm:text-sm text-slate-600 bg-white p-3 rounded-xl border border-slate-100 leading-relaxed">
+                        <strong class="text-brand-700"><i class="fa-solid fa-lightbulb text-amber-500 ml-1"></i> التوضيح:</strong> ${q.explanation}
+                    </div>
+                `;
+                list.appendChild(card);
+            });
+
+            container.classList.remove("hidden");
+            container.scrollIntoView({ behavior: "smooth" });
+        }
+
+        
+        function resetToHome() {
+            clearInterval(timerInterval);
+            resultScreen.classList.add("hidden");
+            examScreen.classList.add("hidden");
+            welcomeScreen.classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+    </script>
+</body>
+</html>
